@@ -1,1460 +1,501 @@
-\documentclass[12pt,a4paper]{article}
-
-\usepackage[utf8]{inputenc}
+% Compilación desde latex/: tectonic informe_proyecto.tex
+% También se puede compilar con pdfLaTeX (dos pasadas).
+\documentclass[11pt,letterpaper]{article}
+\usepackage{iftex}\ifPDFTeX\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish]{babel}
-\usepackage{geometry}
-\usepackage{setspace}
-\usepackage{parskip}
-\usepackage{enumitem}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{longtable}
-\usepackage{tabularx}
-\usepackage{multirow}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{caption}
-\usepackage{xcolor}
+\usepackage{lmodern}\fi
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[letterpaper,left=2.42cm,right=2.42cm,top=2.35cm,bottom=2.24cm,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,booktabs,tabularx,graphicx,xcolor,enumitem,caption,titlesec,fancyhdr}
 \usepackage{hyperref}
-\hypersetup{hidelinks}
-
-\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
-\onehalfspacing
+\definecolor{tinta}{HTML}{162F49}
+\definecolor{azul}{HTML}{184B91}
+\definecolor{verde}{HTML}{006C65}
+\definecolor{gris}{HTML}{475D72}
+\hypersetup{colorlinks=true,linkcolor=azul,citecolor=azul,urlcolor=azul,
+  pdftitle={¿Quién participa en la movilidad internacional? Evidencia de la Universidad de los Andes},
+  pdfauthor={Juan David Torres Albarracín},pdfsubject={Trabajo de grado en Ingeniería de Sistemas y Computación},
+  pdflang={es-CO},bookmarksnumbered=true}
 \graphicspath{{figuras/}}
-
-\title{
-    \textbf{Sistema de analítica y visualización para el análisis de la participación
-    estudiantil en programas de internacionalización de la Universidad de los Andes}\\[0.4em]
-    \large Informe técnico de avance --- Semana 9\\
-    \normalsize Fase de datos: comprensión del problema, preparación de datos y análisis exploratorio
-}
-\author{
-    Juan David Torres Albarracín\\
-    Ingeniería de Sistemas y Computación\\
-    Universidad de los Andes
-}
-\date{2026}
-
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{leftmargin=*,topsep=3pt,itemsep=3pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\Large\color{tinta}}{\textcolor{verde}{\thesection}}{.62em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{azul}}{\thesubsection}{.62em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=azul},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{gris}Universidad de los Andes}
+\fancyhead[R]{\sffamily\small\color{gris}Movilidad internacional estudiantil}
+\fancyfoot[L]{\sffamily\footnotesize\color{gris}Juan David Torres Albarracín \quad / \quad Trabajo de grado \quad / \quad 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{azul}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{inicio}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\clave}[1]{\textbf{\color{tinta}#1}}
+\newcommand{\nota}[1]{\par\vspace{3pt}{\footnotesize\color{gris}#1\par}}
+\newcommand{\grafico}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+  \includegraphics[width=\linewidth]{#1}\captionof{figure}{#2}\label{#3}
+  \end{minipage}\par\smallskip}
+\newcommand{\por}{\,\%}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi.org/#1}}
+\raggedbottom
 \begin{document}
+\thispagestyle{inicio}
+{\sffamily\bfseries\small\color{verde}UNIVERSIDAD DE LOS ANDES \hfill INGENIERÍA DE SISTEMAS Y COMPUTACIÓN\par}
+\vspace{4pt}
+{\color{verde}\hrule height 1pt}
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{20}{23}\selectfont\color{tinta}¿Quién participa en la movilidad internacional?\par}
+{\sffamily\large\color{azul}Perfiles y brechas de participación en la Universidad de los Andes, 1998--2026\par}
+\vspace{3pt}
+{\sffamily\bfseries Juan David Torres Albarracín \hfill \normalfont\sffamily\small Trabajo de grado, Bogotá, 2026\par}
+\vspace{6pt}
+\begingroup\small
+\clave{Resumen.} Este estudio caracteriza la movilidad internacional de los estudiantes de la Universidad de los Andes a partir de sus historias académicas. Se examinaron doce fuentes institucionales y se construyó una base de 233.987 estudiantes. La presencia de al menos un curso asociado con movilidad permitió identificar a 5.821 de los 140.422 estudiantes de pregrado (4,15\por). Ingeniería concentró el mayor número de participantes (1.529), mientras que Administración presentó la mayor tasa histórica (12,25\por). Entre quienes tenían estrato registrado, los estratos 1 a 3 reunieron el 44,6\por{} del pregrado y el 8,4\por{} de los participantes. Quienes registraron movilidad obtuvieron, en promedio, un percentil de desempeño 21,94 puntos superior dentro de su programa. Sin embargo, más de un tercio de los participantes con información completa perteneció a un grupo cuyo percentil medio fue 42,4. La tasa de inicio entre estudiantes activos de pregrado pasó del 2,22\por{} en 2019 al 1,05\por{} en 2021 y al 2,58\por{} en 2023. Un tablero interactivo permite examinar estas diferencias. Los resultados orientan la exploración de barreras de acceso, aunque la identificación mediante cursos requiere contraste con registros de la Oficina de Internacionalización.
 
-\maketitle
+\clave{Palabras clave.} Movilidad estudiantil, internacionalización, educación superior, analítica académica.
+\par\endgroup
+\section{Introducción}\label{intro}
+Ingeniería y Administración registraron casi el mismo número de participantes en movilidad internacional, pese a que la primera reunió cuatro veces más estudiantes de pregrado. La respuesta a la pregunta de dónde se concentra la movilidad depende, por tanto, de si se cuentan personas o se compara la participación dentro de cada facultad. Este trabajo investiga ambas dimensiones y pregunta qué características distinguen a quienes registran una experiencia internacional.
 
-\begin{abstract}
-\noindent
-Este informe documenta el avance del proyecto de grado hasta la semana 9 del
-cronograma, correspondiente a las fases de \emph{comprensión del problema},
-\emph{comprensión y preparación de datos} y \emph{análisis exploratorio} de la
-metodología CRISP-DM. El objetivo del proyecto es diseñar, desarrollar y evaluar
-una herramienta de analítica para la Oficina de Internacionalización que permita
-explorar la participación estudiantil en programas de movilidad. En esta fase se
-caracterizaron doce fuentes de datos institucionales anonimizadas, se diagnosticó
-y corrigió un problema de codificación que afectaba a todas las variables de
-texto, y se construyó un \textbf{pipeline reproducible} que integra las fuentes en
-un conjunto de datos analítico a nivel estudiante ($233\,987$ estudiantes,
-$44$ variables). La contribución metodológica central de esta fase es la
-\textbf{definición de una señal de participación en internacionalización} derivada
-de los registros académicos, ya que los datos no contienen una tabla explícita de
-experiencias de movilidad. El análisis exploratorio sobre el subconjunto de
-pregrado ($140\,422$ estudiantes, tasa de participación del $4{,}15\%$) revela una
-tendencia temporal con una caída atribuible a la pandemia y recuperación
-posterior, fuerte heterogeneidad por facultad y programa, un gradiente
-socioeconómico y asociaciones consistentes entre participación y desempeño
-académico. Sobre esta base, y en acuerdo con la dirección del proyecto, el alcance
-se reorientó hacia un producto \textbf{descriptivo y exploratorio}: se diseñó e
-implementó un \textbf{dashboard web interactivo} (React, arquitectura sin servidor
-sobre un cubo de datos pre-agregado) que permite filtrar la participación por
-múltiples dimensiones ---filtros categóricos y \emph{sliders} de rango para las
-variables numéricas--- y visualizarla con gráficos interactivos, incluyendo
-comparaciones entre estudiantes con y sin internacionalización. Queda fuera del
-alcance la construcción de modelos predictivos.
-\end{abstract}
+\subsection{Motivación}
+La Oficina de Internacionalización debe decidir a qué programas acercarse y en qué momento orientar a sus estudiantes. Una decisión sobre difusión requiere conocer el tamaño de la población, las diferencias entre programas y el avance académico previo a la experiencia. El total de intercambios de un año aporta solo una parte de esa información.
 
-\tableofcontents
+\subsection{Problema}
+Las fuentes disponibles describen cursos, programas y trayectorias sin identificar de forma unívoca cada experiencia internacional. Una persona puede inscribir varios cursos y cambiar de programa. Además, el historial abarca estudiantes con tiempos de observación distintos. ¿Cómo identificar a quienes participan y comparar sus perfiles sin confundir cursos, personas y oportunidades de acceso?
+
+\subsection{Justificación}
+Vincular cursos y trayectorias permite comparar unidades de distinto tamaño y detectar qué grupos están subrepresentados. La Oficina puede así dirigir sus consultas sobre barreras de acceso a programas concretos y contrastar los resultados con sus coordinaciones.
+
 \newpage
+\subsection{Objetivos}\label{objetivos}
+\clave{Objetivo general.} Caracterizar la participación estudiantil en la movilidad internacional de la Universidad de los Andes mediante el análisis de registros académicos y el desarrollo de una herramienta de consulta que apoye las decisiones de la Oficina de Internacionalización.
 
-% ======================================================================
-\section{Introducción y objetivo}
-% ======================================================================
-El proyecto propone una herramienta de analítica y visualización para que la
-Oficina de Internacionalización de la Universidad de los Andes pueda explorar la
-participación estudiantil en programas de movilidad e internacionalización, y
-disponer de información útil para la toma de decisiones. El desarrollo sigue la
-metodología CRISP-DM \cite{wirth2000,chapman2000} combinada con prácticas
-iterativas de desarrollo de software.
-
-Este documento es el informe técnico principal del proyecto y recoge, de manera
-progresiva, el trabajo realizado hasta la \textbf{semana 9} del cronograma. Las
-semanas 4 a 9 corresponden a las tres primeras fases de CRISP-DM:
-
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Comprensión del problema} (semana 4): usuarios, preguntas
-    analíticas, alcance y criterios de éxito.
-    \item \textbf{Comprensión y calidad de datos} (semanas 5--6): inventario de
-    fuentes, diccionario de datos y evaluación de calidad.
-    \item \textbf{Preparación de datos y análisis exploratorio} (semanas 7--9):
-    pipeline de integración, definición de la señal de internacionalización,
-    construcción del dataset analítico y EDA.
+\clave{Objetivos específicos}
+\begin{enumerate}[label=\textbf{OE\arabic*.},leftmargin=3.3em]
+\item Integrar las fuentes institucionales y definir un criterio reproducible para identificar registros de movilidad y estudiantes participantes.
+\item Describir la distribución de la participación por facultad, programa y modalidad, su evolución temporal y el momento de la trayectoria en que aparece el primer registro.
+\item Cuantificar las asociaciones entre participación, desempeño académico y características sociodemográficas, e identificar perfiles entre quienes participan.
+\item Implementar y verificar un tablero que permita consultar los indicadores y emplearlos para proponer acciones de orientación y seguimiento.
 \end{enumerate}
 
-El trabajo es reproducible: el código fuente del pipeline está en el paquete
-\texttt{src/}, los análisis en los notebooks \texttt{notebooks/01}--\texttt{05},
-y las figuras y tablas de este informe se generan automáticamente en
-\texttt{reports/}. La trazabilidad de las decisiones metodológicas se concentra
-en este documento (Sección~\ref{sec:trazabilidad}).
+\subsection{Alcance}\label{alcance}
+El estudio es observacional, retrospectivo y exploratorio. Abarca los registros de movilidad disponibles desde 1998 hasta el primer semestre de 2026. El corte del tablero corresponde al 11 de noviembre de 2026. La caracterización principal se concentra en pregrado, nivel del programa principal registrado para cada persona. El análisis de cursos por modalidad y la composición anual por estrato incluyen todos los niveles académicos.
 
-% ======================================================================
-\section{Comprensión del problema (Semana 4)}
-% ======================================================================
-\subsection{Usuarios y preguntas analíticas}
-Se identificaron tres perfiles de usuario: analistas de la Oficina (consulta y
-reporte de indicadores), coordinación/dirección (planeación y comparación entre
-unidades) y el equipo técnico de mantenimiento. A partir de la propuesta se
-priorizaron siete preguntas analíticas (PA):
+La ventana para comparar tasas anuales entre grupos va de 2012 a 2023. El límite superior reduce el riesgo de interpretar como definitivos los años con rezago de registro. La serie de cursos muestra también los recuentos posteriores, con 2026 como año parcial. Las trayectorias tienen distinta duración y la población histórica incluye egresados y personas que ya no estudian en la Universidad.
 
-\begin{description}[leftmargin=1.4cm,style=nextline]
-    \item[PA1] Evolución temporal de la participación.
-    \item[PA2] Participación por facultad y programa académico.
-    \item[PA3] Modalidades de movilidad más frecuentes.
-    \item[PA4] Momento de la trayectoria académica en que ocurre la movilidad.
-    \item[PA5] Características académicas asociadas a la participación.
-    \item[PA6] Diferencias entre grupos (género, estrato, tipo de admisión).
-    \item[PA7] Perfilamiento descriptivo: ¿qué características distinguen a los
-    estudiantes que participan de los que no? (sin modelos predictivos).
-\end{description}
+Se estudia la movilidad identificable en las asignaturas. Quedan fuera las experiencias sin huella en esas fuentes, la predicción individual, la atribución causal y la evaluación del impacto profesional o intercultural de la experiencia.
 
-\subsection{Alcance y criterios de éxito de la fase}
-El alcance de la fase de datos comprende: un dataset analítico documentado y
-reproducible, la definición justificada de la señal de internacionalización, un
-informe de calidad de datos y un EDA que responda PA1--PA6. Este EDA es, además, el
-insumo directo del dashboard descriptivo descrito en la
-Sección~\ref{sec:dashboard}. El detalle de requerimientos funcionales y no
-funcionales se encuentra en \texttt{docs/01\_requerimientos\_semana4.md}.
+\subsection{Contenido}\label{contenido}
+La sección~\ref{marco} presenta los conceptos de movilidad, participación y asociación. Las secciones~\ref{diseno} y~\ref{implementacion} describen la solución y la sección~\ref{validacion} documenta su verificación. La sección~\ref{resultados} desarrolla los resultados empíricos. La discusión, las conclusiones y el trabajo futuro se presentan en las secciones~\ref{discusion}, \ref{conclusiones} y~\ref{futuro}, respectivamente.
 
-% ======================================================================
-\section{Comprensión y calidad de los datos (Semanas 5--6)}
-% ======================================================================
-\subsection{Inventario de fuentes}
-Se dispone de doce archivos \texttt{parquet} anonimizados. La
-Tabla~\ref{tab:fuentes} resume las fuentes núcleo utilizadas en esta fase, su
-tamaño y granularidad. Todas identifican al estudiante mediante un código
-anonimizado; dos fuentes grandes usan el sufijo \texttt{\_ANOM}, lo que se
-normaliza en el pipeline.
-
-\begin{table}[H]
-\centering
-\caption{Fuentes núcleo del proyecto y su granularidad.}
-\label{tab:fuentes}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} r r >{\raggedright\arraybackslash}p{4.6cm}}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
 \toprule
-\textbf{Fuente} & \textbf{Filas} & \textbf{Variables} & \textbf{Unidad de información} \\
+\clave{Objetivo} & \clave{Secciones que lo desarrollan y evidencia que aportan}\\
 \midrule
-informacion\_actual        & 233\,987   & 73 & Estudiante (snapshot, 1 fila/estudiante) \\
-historial\_materias        & 6\,958\,732 & 14 & Curso--estudiante--periodo \\
-programas                  & 1\,770\,486 & 18 & Programa--estudiante--periodo \\
-historial\_rendimiento     & 1\,230\,195 & 28 & Estudiante--periodo \\
-percentiles\_historicos    & 994\,875   & 18 & Estudiante--periodo \\
-icfes\_saber11             & 262\,148   & 10 & Presentación de examen \\
-grados                     & 139\,429   & 10 & Grado obtenido \\
-historial\_opciones        & 173\,387   & 14 & Opción--estudiante--periodo \\
-examenes\_clasificacion    & 79\,599    & 8  & Clasificación por estudiante \\
-capp\_creditos             & 30\,771    & 7  & Cálculo de créditos \\
+OE1 & \ref{diseno} y \ref{integracion}. Fuentes, reglas de identificación y consolidación. La sección~\ref{validacion} verifica los recuentos.\\
+OE2 & \ref{facultades} y \ref{momento}--\ref{inicios}. Distribución por unidad, avance previo, modalidades y cambios en el tiempo.\\
+OE3 & \ref{social}--\ref{perfiles}. Brechas por grupo, diferencias académicas, asociaciones ajustadas y perfiles de participantes.\\
+OE4 & \ref{tablero}, \ref{validacion} y \ref{discusion}. Diseño de consultas, concordancia de resultados y aplicación a decisiones de la Oficina.\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
 
-\textbf{Decisión (unidad de análisis).} Se adopta el \emph{estudiante} como unidad
-de análisis y \texttt{informacion\_actual} (una fila por estudiante) como columna
-vertebral; las fuentes transaccionales se agregan a nivel estudiante. El
-diccionario de datos completo se exporta en
-\texttt{reports/tables/diccionario\_datos.csv}.
+\newpage
+\section{Marco teórico}\label{marco}
+\subsection{Movilidad internacional y desigualdad de participación}
+La internacionalización incluye actividades académicas que ponen al estudiante en contacto con otras instituciones y contextos educativos. En la Universidad de los Andes, el intercambio semestral permite cursar asignaturas en una universidad socia y las condiciones pueden variar según el programa y el destino \cite{uniandes}. Este estudio considera además la doble titulación, las semanas internacionales, los viajes de estudio y el intercambio virtual. Por ello, un registro puede representar una experiencia internacional sin desplazamiento físico.
 
-\subsection{Calidad de datos y codificación}
-\label{sec:calidad}
-El perfilamiento (notebook \texttt{02}) identificó cuatro problemas de calidad y
-las decisiones correspondientes:
+La posibilidad de participar se configura en varias etapas. El estudiante conoce una convocatoria, evalúa si cumple los requisitos, estima costos, solicita la plaza y decide si la acepta. El historial académico permite observar una inscripción hacia el final de ese recorrido. El mismo resultado de ausencia de registro puede corresponder a desconocimiento, falta de interés, desistimiento, rechazo o una experiencia que se documentó de otro modo.
 
-\paragraph{1. Codificación (\emph{mojibake}).} Todas las columnas de texto
-presentaban caracteres corruptos. Se diagnosticaron \textbf{dos esquemas
-distintos}: en \texttt{informacion\_actual} el texto UTF-8 fue interpretado con
-CP437 (p.\,ej. \emph{Magíster} aparecía como \texttt{Mag}+símbolo y \emph{Opción}
-con un símbolo en lugar de la ``ó''); en \texttt{historial\_materias} fue
-interpretado con CP850 (p.\,ej. \emph{DOBLE TITULACIÓN} y \emph{PRÁCTICA} con
-símbolos de caja en lugar de las vocales acentuadas). Se implementó una corrección
-automática que detecta el esquema aplicable y recupera el texto en español
-(\emph{Magíster}, \emph{Opción}, \emph{DOBLE TITULACIÓN}, \emph{PRÁCTICA}).
-\textbf{Esta corrección es imprescindible}: sin ella, categorías idénticas se
-contarían como distintas.
+Netz y Finger \cite{netz} encontraron diferencias de participación según el origen social y el tipo de estancia en la educación superior alemana. Su estudio motiva examinar por separado el acceso y las modalidades en Uniandes. La comparación tiene límites. En Colombia, el estrato clasifica inmuebles residenciales para la prestación de servicios públicos \cite{dane}. En este análisis funciona como indicador indirecto del contexto socioeconómico y no permite conocer los ingresos, el patrimonio ni la financiación de un estudiante.
 
-\paragraph{2. Valores faltantes.} Variables socioeconómicas y de ingreso
-presentan ausencias elevadas, en parte por la heterogeneidad del snapshot
-(estudiantes antiguos sin ICFES moderno, trayectorias cortas sin rendimiento
-consolidado). No se descartan a priori; se evalúa su cobertura en el subconjunto
-de pregrado (Sección~\ref{sec:faltantes}).
+\subsection{Volumen, representación y tasa de inicio}
+Sea $N_g$ el número de estudiantes del grupo $g$ y $P_g$ el número de ellos con al menos un registro internacional. Si $P$ es el total de participantes en la población de referencia, dos cocientes responden preguntas distintas.
+\[
+  \underbrace{100\,P_g/N_g}_{\text{Tasa histórica del grupo}}
+  \qquad\qquad
+  \underbrace{100\,P_g/P}_{\text{Peso del grupo entre participantes}}
+\]
+El primero mide la frecuencia acumulada dentro del grupo. El segundo indica cuánto aporta el grupo al conjunto de participantes. Para evaluar representación se compara $P_g/P$ con $N_g/N$, restringiendo ambos universos a quienes tienen información de la dimensión estudiada. Una facultad grande puede aportar muchos estudiantes aun cuando su tasa sea baja.
 
-\paragraph{3. Múltiples filas por estudiante} en ICFES, CAPP y exámenes. Se adopta
-una regla de deduplicación explícita: para ICFES, el registro de mayor puntaje
-total; para CAPP y exámenes, el más reciente por fecha.
+Sea $A_{gt}$ el conjunto de estudiantes del grupo $g$ con al menos un registro de rendimiento en el año $t$, y $T_i$ el año del primer curso de movilidad de la persona $i$. La tasa anual de inicio es
+\[
+  I_{gt}=100\,\frac{\left|\{i\in A_{gt}\,:\,T_i=t\}\right|}{|A_{gt}|}.
+\]
+Cada persona cuenta una vez por año activo y puede aportar un solo inicio en toda su trayectoria. El denominador incluye a quienes ya habían participado. Por ello, $I_{gt}$ describe la frecuencia de nuevos registros entre activos y difiere de la probabilidad de iniciar entre quienes todavía podrían hacerlo.
 
-\paragraph{4. Valores atípicos.} El PGA se encuentra dentro del rango esperado
-$[0,5]$; los valores bajos (incluidos ceros) corresponden a inicios de
-trayectoria y se conservan.
+\subsection{Asociaciones y perfiles}
+Comparar participantes con el resto de pregrado permite identificar diferencias promedio. Agrupar únicamente a quienes participaron responde otra pregunta, la de cuánta diversidad oculta ese promedio. Se emplean tamaños del efecto para la primera comparación y distancias entre perfiles estandarizados para la segunda. Los faltantes pueden alterar la población descrita~\cite{little}.
 
-El informe de calidad completo está en
-\texttt{reports/tables/informe\_calidad\_datos.csv}.
+\newpage
+\section{Análisis y diseño de la solución}\label{diseno}
+\subsection{Necesidades de información}
+La Oficina necesita pasar de una pregunta institucional a una unidad académica específica. El analista requiere reproducir una consulta, la coordinación necesita comparar grupos y el equipo técnico debe poder actualizar las cifras. Se adoptó el proceso CRISP-DM \cite{crisp} para organizar el examen de fuentes, la preparación, el análisis y la evaluación. El inventario mostró que la variable central debía construirse antes de definir cualquier indicador.
 
-% ======================================================================
-\section{Preparación de datos (Semanas 7--8)}
-% ======================================================================
-\subsection{Definición de la señal de internacionalización}
-\label{sec:senal}
-Las fuentes entregadas \textbf{no contienen una tabla explícita de experiencias
-de internacionalización}. Por lo tanto, la participación debe \emph{derivarse} de
-los registros académicos. Esta es la decisión metodológica central de la fase de
-datos.
+El diseño separó tres unidades. El \emph{registro} corresponde a una fila de curso, estudiante y periodo. La \emph{persona} reúne sus registros a lo largo de la historia observada. La unidad \emph{estudiante--año} permite reconstruir la población activa. Por ejemplo, dos cursos en 2019 y uno en 2020 aportan tres registros, un participante y un solo inicio en 2019, siempre que ese sea su primer año con movilidad. Para la tasa de inicio se exige además actividad ese año.
 
-\textbf{Criterio adoptado.} La Universidad inscribe las experiencias de movilidad
-como asignaturas en la historia académica del estudiante
-(\texttt{historial\_materias}). Se marca un registro como \emph{evento de
-movilidad} cuando el nombre del curso (corregido de encoding) coincide con un
-patrón de movilidad --- \texttt{INTERCAMBIO}, \texttt{VIAJE INTERNACIONAL},
-\texttt{SEMANA INTERNACIONAL}, \texttt{DOBLE TITULAC} --- o cuando su código
-pertenece a una lista canónica de cursos de movilidad (p.\,ej. \texttt{DECA-2201},
-\texttt{INTL-2201}, \texttt{MBAE-4543}). Cada evento se clasifica en una
-\emph{modalidad}.
+\subsection{Selección y calidad de las fuentes}
+Se caracterizaron doce archivos institucionales en formato Parquet. La tabla~\ref{fuentes} presenta los siete que aportan directamente a la construcción de la base por estudiante. Los demás describen programas, grados, opciones, momento académico y percentiles académicos. El inventario permitió identificar qué fuentes repetían estudiantes y en cuáles era necesario elegir un periodo de referencia.
 
-\textbf{Justificación.} (i)~Se usa el nombre del curso \emph{además} del código
-porque una misma experiencia aparece bajo múltiples códigos de departamento;
-confiar solo en códigos subestimaría la señal. (ii)~Se excluye la modalidad
-``intercambio nacional'' del foco internacional mediante un parámetro explícito.
-(iii)~La señal se construye de forma auditable y trazable. La definición está
-implementada en \texttt{src/internationalization.py}.
-
-La Tabla~\ref{tab:modalidades} y la Figura~\ref{fig:modalidades} resumen la
-composición de la señal.
-
-\begin{table}[H]
-\centering
-\caption{Composición de la señal de internacionalización por modalidad (eventos).}
-\label{tab:modalidades}
+\begin{minipage}{\linewidth}
+\captionof{table}{Fuentes utilizadas en la integración y función de cada una.}\label{fuentes}
 \small
-\begin{tabular}{l r}
+\begin{tabularx}{\linewidth}{@{}lrL@{}}
 \toprule
-\textbf{Modalidad} & \textbf{Eventos} \\
+\clave{Fuente} & \clave{Filas} & \clave{Aporte al análisis}\\
 \midrule
-Intercambio internacional        & 7\,726 \\
-Doble titulación                 & 817 \\
-Viaje internacional de estudio   & 559 \\
-Semana internacional             & 396 \\
-Intercambio virtual              & 28 \\
-\midrule
-\textbf{Total}                   & \textbf{9\,526} \\
+Información actual & 233.987 & Población de referencia, programa y atributos personales.\\
+Historial de materias & 6.958.732 & Detección del curso, modalidad, periodo y resultado.\\
+Historial de rendimiento & 1.230.195 & Actividad por año, promedio y créditos aprobados.\\
+Percentiles históricos & 994.875 & Avance equivalente y posición relativa en el programa.\\
+Saber 11 & 262.148 & Puntajes de ingreso globales y por componente.\\
+Exámenes de clasificación & 79.599 & Clasificación en inglés y matemáticas.\\
+Créditos del plan de estudios & 30.771 & Créditos completados frente a los requeridos.\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
+\nota{Datos del inventario institucional del proyecto (cuadernos 01 y 02). Las filas corresponden a distintas unidades y no deben sumarse para estimar la población.}
+\end{minipage}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.72\textwidth]{fig_modalidades_eventos.png}
-\caption{Eventos de movilidad por modalidad. El intercambio internacional
-concentra cerca del 81\% de los eventos.}
-\label{fig:modalidades}
-\end{figure}
+\subsection{Identificación de la movilidad}\label{senal}
+Se corrigieron inconsistencias de codificación de caracteres antes de comparar los nombres en mayúsculas. La regla selecciona cursos cuyo nombre contiene expresiones como \emph{intercambio}, \emph{doble titulac}, \emph{semana internacional}, \emph{viaje internacional}, \emph{international exchange} o \emph{study abroad}, o cuyo código está en el catálogo de movilidad. Por ejemplo, DECA-2201 e INTL-2201 permiten recuperar asignaturas inscritas por unidades distintas.
 
-\subsection{Construcción del dataset analítico}
-El pipeline (\texttt{src/build\_dataset.py}, ejecutable con
-\texttt{python -m src.build\_dataset}) integra las fuentes mediante uniones por la
-izquierda sobre la columna vertebral, de modo que no se pierden estudiantes del
-universo. Agrega el desempeño académico (PGA histórico y último, créditos,
-semestres), la posición relativa (percentil de PGA), el avance (semestre), las
-pruebas de ingreso (ICFES), la clasificación de inglés/matemáticas, el progreso de
-créditos (CAPP) y la etiqueta \texttt{PARTICIPA}. El resultado es un dataset de
-\textbf{$233\,987$ estudiantes $\times$ $44$ variables}, validado automáticamente
-(clave única, conservación del universo, etiqueta binaria).
+La clasificación posterior utiliza el nombre y conserva las cinco modalidades internacionales. El intercambio nacional y los casos sin modalidad internacional reconocida quedan excluidos. Se cuenta la inscripción con independencia del resultado académico. Por tanto, una persona con un curso retirado puede figurar entre los participantes. En todo el artículo, \emph{sin registro} significa que la regla no encontró una coincidencia en las fuentes observadas.
 
-\textbf{Fecha del primer evento.} El pipeline conserva, por estudiante, el primer
-periodo de movilidad (\texttt{PRIMER\_PERIODO\_MOVILIDAD}), que habilita el
-análisis temporal del dashboard (año en que ocurre la primera experiencia).
+\newpage
+\section{Implementación de la solución}\label{implementacion}
+\subsection{Integración y construcción de variables}\label{integracion}
+El procesamiento en Python conserva una fila por estudiante de la tabla de información actual. Primero unifica los nombres de la clave seudonimizada y corrige las cadenas de texto afectadas por la interpretación de UTF-8 como CP437 o CP850. Después, el módulo \texttt{internationalization.py} extrae los cursos de movilidad y calcula el primer periodo, el número de registros y la modalidad más frecuente de cada persona. La modalidad principal puede diferir de la del primer curso.
 
-\subsection{Tasa de participación por nivel}
-La participación es un fenómeno minoritario: \textbf{$3{,}43\%$ global} y
-\textbf{$4{,}15\%$ en pregrado}. El pregrado concentra el mayor volumen de
-participantes ($5\,821$) y la tasa más alta entre los niveles con volumen
-relevante, lo que motiva centrar el análisis en este nivel.
+El módulo \texttt{build\_dataset.py} agrega las fuentes longitudinales antes de unirlas por la izquierda a la población de referencia. Conserva el último promedio general acumulado (PGA) disponible, los créditos del último periodo, el avance y percentil más recientes y el registro de Saber 11 con mayor puntaje global. Los exámenes de clasificación y el cálculo de créditos se ordenan por fecha. El resultado contiene 233.987 estudiantes y 44 variables. La ausencia de un curso internacional se codifica como cero en el indicador de participación. Los atributos académicos faltantes se mantienen como desconocidos.
 
-\subsection{Tratamiento de valores faltantes}
-\label{sec:faltantes}
-En el subconjunto de pregrado, la cobertura de las variables candidatas es:
-\texttt{NIVEL\_INGLES} $\approx 12\%$ (faltante $87{,}8\%$), bloque de
-PGA/percentil/avance $\approx 45$--$55\%$ de faltante, e ICFES $\approx 45\%$ de
-faltante. Decisiones:
+La adscripción a facultad y programa se toma del programa principal de la ficha estudiantil. Esta decisión evita el doble conteo de quienes cursan dos programas, aunque puede atribuir una experiencia a una unidad distinta de la que la gestionó. El avance previo se estudia por separado en la sección~\ref{momento}, pues el último valor disponible suele corresponder a una etapa posterior.
 
-\begin{itemize}[leftmargin=*]
-    \item \texttt{NIVEL\_INGLES} se \textbf{descarta} como variable principal por
-    cobertura insuficiente; se conserva el puntaje de inglés del ICFES.
-    \item No se imputa: el EDA y el dashboard trabajan sobre los datos observados.
-    Los faltantes se preservan como una categoría explícita ``Sin dato'' en los
-    filtros y agregaciones, haciendo visible su magnitud en lugar de ocultarla,
-    en línea con la literatura sobre datos faltantes \cite{little2019}.
-\end{itemize}
+\subsection{Comparación estadística y agrupamiento}\label{metodos}
+Para cada variable numérica se utilizaron las observaciones con dato en cada grupo. Se calculó la diferencia de medias, su intervalo de confianza del 95\por{} mediante el método de Welch y la $d$ de Cohen, que divide la diferencia por la desviación estándar agrupada \cite{cohen}. Se complementó la prueba de Welch con la de Mann--Whitney. Para variables categóricas se usaron la prueba de independencia $\chi^2$ y la $V$ de Cramér. La corrección de Benjamini y Hochberg se aplicó por separado a las pruebas principales numéricas y categóricas, con una tasa de falsos descubrimientos del 5\por{} \cite{bh}.
 
-% ======================================================================
-\section{Análisis exploratorio (Semanas 8--9)}
-% ======================================================================
-\subsection{Panorama univariado}
-La Figura~\ref{fig:univcat} muestra la distribución de variables categóricas en
-pregrado. La población se concentra en pocas facultades grandes (Ingeniería es la
-de mayor volumen), con género relativamente equilibrado y fuerte presencia de
-estratos 3--6; una fracción no despreciable tiene estrato ausente. La
-Figura~\ref{fig:univnum} confirma escalas coherentes: PGA concentrado en
-$3{,}8$--$4{,}0$, percentil aproximadamente uniforme e ICFES aproximadamente
-simétrico alrededor de $\sim 355$.
+El modelo logístico estimó asociaciones conjuntas para el último PGA, el avance, el puntaje global de Saber 11 y la edad. Se usaron casos completos, variables estandarizadas, ponderación inversa a la frecuencia de cada clase y ajuste sin penalización. Se excluyeron medidas redundantes, como el percentil junto al PGA. Se calcularon intervalos percentiles con 1.000 remuestras de estudiantes, repitiendo la estandarización en cada una. Los coeficientes exponenciados expresan razones de momios por desviación estándar, manteniendo fijas las demás variables del modelo.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_univariado_categoricas.png}
-\caption{Distribuciones univariadas de variables categóricas (pregrado).}
-\label{fig:univcat}
-\end{figure}
+Para caracterizar a los participantes se aplicó $k$-medias con distancia euclídea a cinco rasgos estandarizados. Se ensayaron entre dos y diez grupos con diez inicializaciones por valor de $k$ y semilla 42. Se examinó la inercia y se estimó la silueta en una submuestra de 4.000 casos \cite{sil}. Se eligió el menor $k$ con silueta a lo sumo 0,02 por debajo del máximo y sin grupos de tamaño inferior al mayor entre 30 y el 3\por{} de los casos. El estrato, la facultad y Saber 11 se reservaron para describir los grupos después del ajuste.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_univariado_numericas.png}
-\caption{Distribuciones univariadas de variables numéricas de desempeño e ingreso
-(pregrado).}
-\label{fig:univnum}
-\end{figure}
+\newpage
+\subsection{Tablero de consulta}\label{tablero}
+El exportador produce un archivo JSON con catálogos, conteos por combinación de características, patrones de actividad anual y resultados estadísticos precalculados. La aplicación, construida con React, Vite y Recharts, realiza las consultas en el navegador. La separación entre vista general, filtrado y consulta de detalle sigue el principio de exploración visual de Shneiderman \cite{shneiderman}.
 
-\subsection{PA1 --- Evolución temporal}
-La Figura~\ref{fig:temporal} muestra una tendencia creciente de la movilidad
-hasta estabilizarse en $\sim 400$--$450$ eventos anuales en la década de 2010, una
-\textbf{caída pronunciada en 2020--2021} ($447$ eventos en 2019 frente a $257$ y
-$268$ en 2020 y 2021) atribuible a las restricciones de la pandemia de COVID-19, y
-una \textbf{recuperación fuerte desde 2022} que alcanza máximos históricos
-($\sim 585$--$595$ eventos en 2023--2025). Que la señal reaccione a un choque
-externo conocido de la forma esperada es también una validación indirecta de su
-correcta construcción.
+El \emph{Explorador} combina diez dimensiones categóricas y siete numéricas. Permite seleccionar varios valores de una dimensión y exige que se cumplan simultáneamente los filtros de dimensiones distintas. Las variables numéricas se agrupan en intervalos discretos. Por ejemplo, el PGA se representa en pasos de 0,25 y el avance en pasos de dos semestres. Las medias y los contrastes estadísticos se calculan antes de esa discretización.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_evolucion_temporal.png}
-\caption{Evolución anual de eventos de movilidad internacional. La franja roja
-señala el periodo de pandemia.}
-\label{fig:temporal}
-\end{figure}
+La pestaña \emph{Insights} mantiene los universos de cada análisis aunque cambien los filtros del Explorador. Esta decisión conserva los grupos originales de comparación y evita atribuir a una facultad los resultados de un modelo ajustado para todo pregrado. La tabla~\ref{consultas} ilustra cómo reproducir consultas y reconocer cuándo cambia la unidad de análisis.
 
-\subsection{PA3 --- Modalidades en el tiempo}
-La Figura~\ref{fig:modtemporal} muestra que el intercambio internacional domina
-en todo el periodo, con contribuciones menores pero estables de doble titulación,
-viajes y semanas internacionales. El intercambio virtual aparece puntualmente
-alrededor de 2020--2021, coherente con la sustitución de la movilidad física
-durante la pandemia.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_modalidad_temporal.png}
-\caption{Composición de eventos de movilidad por modalidad desde 2010.}
-\label{fig:modtemporal}
-\end{figure}
-
-\subsection{PA2 --- Participación por facultad y programa}
-La participación es muy heterogénea entre unidades académicas
-(Figura~\ref{fig:facultad}): la tasa va desde $\sim 0{,}1\%$ hasta
-$\sim 12{,}3\%$ (Administración presenta la tasa más alta; Arquitectura, Economía
-y Derecho también destacan). A nivel de programa (Figura~\ref{fig:programa}) la
-heterogeneidad es aún mayor. La facultad/programa es, por tanto, una variable
-estructural clave y una dimensión de segmentación prioritaria para el dashboard.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.80\textwidth]{fig_tasa_por_facultad.png}
-\caption{Tasa de participación por facultad (pregrado).}
-\label{fig:facultad}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.82\textwidth]{fig_tasa_por_programa.png}
-\caption{Programas de pregrado con mayor tasa de participación
-($n \geq 300$).}
-\label{fig:programa}
-\end{figure}
-
-\subsection{PA4 --- Momento de la trayectoria}
-Los participantes se concentran en etapas intermedias y avanzadas de la carrera
-(Figura~\ref{fig:momento}): su avance mediano es de $\sim 8{,}75$ semestres frente
-a $\sim 8$ en no participantes, con una distribución mucho más estrecha. Esto es
-consistente con que la movilidad suele requerir haber cursado un mínimo de
-créditos, y motiva el filtro por semestre de avance en el dashboard.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\textwidth]{fig_momento_trayectoria.png}
-\caption{Avance en semestres: participantes frente a no participantes (pregrado).}
-\label{fig:momento}
-\end{figure}
-
-\subsection{PA5--PA6 --- Perfil académico y diferencias entre grupos}
-\label{sec:eda-perfil}
-Los participantes muestran, en promedio, mejor desempeño y mejor perfil de ingreso
-(Figura~\ref{fig:bivdesempeno}, Tabla~\ref{tab:perfil}). Existe además un
-\textbf{gradiente socioeconómico} claro (Tabla~\ref{tab:grupos}): la tasa de
-participación crece de forma monótona con el estrato (de $\sim 0{,}4\%$ en estratos
-1--2 a $\sim 9{,}5\%$ en estrato 6) y es algo mayor en mujeres. Estos resultados
-deben interpretarse como \textbf{asociaciones, no causas}, y comunicarse como
-análisis de equidad.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_bivariado_desempeno.png}
-\caption{Comparación del desempeño y perfil de ingreso entre participantes y no
-participantes (pregrado).}
-\label{fig:bivdesempeno}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Perfil promedio de participantes y no participantes (pregrado).}
-\label{tab:perfil}
+\begin{minipage}{\linewidth}
+\captionof{table}{Consultas de referencia y significado de sus resultados.}\label{consultas}
 \small
-\begin{tabular}{l r r r}
+\begin{tabularx}{\linewidth}{@{}p{.43\linewidth}L@{}}
 \toprule
-\textbf{Variable} & \textbf{No participa} & \textbf{Participa} & \textbf{Diferencia} \\
+\clave{Vista y selección} & \clave{Interpretación}\\
 \midrule
-PGA (último)                 & 3{,}81 & 4{,}14 & $+0{,}33$ \\
-Percentil PGA (programa)     & 45{,}8 & 67{,}7 & $+21{,}9$ \\
-Semestre de avance           & 6{,}93 & 8{,}87 & $+1{,}95$ \\
-ICFES total                  & 354{,}3 & 368{,}4 & $+14{,}1$ \\
-ICFES inglés                 & 77{,}4 & 84{,}6 & $+7{,}2$ \\
-\% créditos aprobados        & 0{,}86 & 0{,}94 & $+0{,}09$ \\
+Explorador, pregrado sin filtro anual & Personas con al menos un registro en toda la historia, divididas por el total de pregrado.\\
+Explorador, pregrado e Ingeniería, año 2023 & Primeros registros en 2023 entre estudiantes de la facultad con actividad ese año.\\
+Explorador, modalidad y resultado & Modalidad más frecuente por persona y resultado de su primer curso registrado.\\
+\emph{Insights}, composición histórica & Distribución de quienes inician en el año, con dato en la dimensión consultada.\\
+\emph{Insights}, perfiles de participantes & Grupos calculados sobre participantes de pregrado con los cinco rasgos disponibles.\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
+\end{minipage}
 
-\begin{table}[H]
-\centering
-\caption{Tasa de participación por grupo (pregrado).}
-\label{tab:grupos}
+\section{Validación de la solución}\label{validacion}
+El cuaderno 03 registra 9.526 cursos asociados a 8.067 identificadores distintos. Al cruzarlos con la tabla de información actual, 8.036 tuvieron correspondencia (99,62\por). Los 31 restantes aportan al recuento de cursos, pero quedan fuera de los perfiles y las tasas por estudiante.
+
+Se compararon los resultados precalculados con los obtenidos al ejecutar las funciones de filtrado y agregación del Explorador sobre el archivo del 11 de noviembre. La prueba de concordancia contrasta el universo, la selección de pregrado, los cruces de facultad y programa, las categorías publicadas del análisis comparativo y los totales de perfiles y resultados académicos.
+
+Para cada año de 2012 a 2023 se reconstruyeron los activos y sus primeros registros a partir de patrones de actividad. Las 350 celdas publicadas de estrato, género, facultad, nivel y admisión coincidieron en numerador y denominador. Las tasas coincidieron a dos decimales. Ningún numerador superó su denominador y todas las celdas alcanzaron el mínimo de 100 activos. La serie de facultades agrupa como «Otras» las unidades fuera de las ocho principales.
+
+Los dos cálculos comparten el origen de los datos. Su concordancia verifica la implementación de los indicadores. La sensibilidad del criterio de movilidad y la usabilidad con personal de la Oficina quedan abiertas a validación externa.
+
+\newpage
+\section{Resultados}\label{resultados}
+\subsection{Concentración por facultad y programa}\label{facultades}
+En todos los niveles se identificaron 8.036 participantes entre 233.987 estudiantes (3,43\por). De los 140.422 estudiantes de pregrado, 5.821 presentaron al menos un registro internacional (4,15\por) y 134.601 carecían de él. Ingeniería, Administración y Arquitectura y Diseño reunieron 3.848 participantes, el 66,1\por{} del total de pregrado. Al añadir Ciencias Sociales y Derecho, la proporción llegó al 83,9\por.
+
+\grafico{participacion_facultades}{Volumen y tasa histórica en las nueve unidades con más participantes de pregrado. Cada barra de tasa divide los participantes por los estudiantes de la misma fila. Las dos escalas empiezan en cero. Elaboración propia a partir del tablero.}{figfac}
+
+Ingeniería superó a Administración en 58 participantes. Sin embargo, la tasa de Administración fue 3,93 veces la de Ingeniería (figura~\ref{figfac}). La tasa de Arquitectura y Diseño también superó la referencia de pregrado, pese a registrar 681 participantes menos que Ingeniería. La elección de una unidad para una estrategia de difusión cambia según se priorice el tamaño de la población o su participación relativa.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Cinco programas con más estudiantes de pregrado dentro de Ingeniería.}\label{programas}
 \small
-\begin{tabular}{l r l r}
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
 \toprule
-\multicolumn{2}{c}{\textbf{Estrato social}} & \multicolumn{2}{c}{\textbf{Género}} \\
-\textbf{Estrato} & \textbf{Tasa (\%)} & \textbf{Género} & \textbf{Tasa (\%)} \\
+\clave{Programa} & \clave{Estudiantes} & \clave{Participantes} & \clave{Tasa histórica}\\
 \midrule
-6 & 9{,}48 & Femenino  & 4{,}65 \\
-5 & 6{,}26 & Masculino & 3{,}68 \\
-4 & 3{,}33 &           &        \\
-3 & 0{,}94 &           &        \\
-2 & 0{,}43 &           &        \\
-1 & 0{,}42 &           &        \\
+Ingeniería Industrial & 12.692 & 734 & 5,78\por\\
+Ingeniería de Sistemas y Computación & 8.811 & 170 & 1,93\por\\
+Ingeniería Mecánica & 5.886 & 146 & 2,48\por\\
+Ingeniería Civil & 5.625 & 118 & 2,10\por\\
+Ingeniería Química & 4.730 & 118 & 2,49\por\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
+\nota{Se aplicaron los filtros de pregrado y facultad antes de agrupar por programa. Con solo el nivel y el nombre Ingeniería Industrial se obtienen 12.702 estudiantes y los mismos 734 participantes.}
+\end{minipage}
 
-\subsection{Asociación multivariada}
-La Figura~\ref{fig:corr} presenta las correlaciones entre variables numéricas y
-la participación. Individualmente, las correlaciones con \texttt{PARTICIPA} son de
-magnitud baja a moderada (lo esperable para un evento poco frecuente), pero con
-signos coherentes: el percentil de PGA por programa y el PGA muestran la
-asociación positiva más clara, seguidos del avance y el perfil de ingreso. Ninguna
-variable domina por sí sola: la participación es un fenómeno multidimensional, lo
-que justifica un tablero que permita cruzar varias dimensiones a la vez en lugar de
-quedarse en indicadores aislados. Las correlaciones entre variables de desempeño
-(p.\,ej. PGA y percentil) indican que varias de ellas aportan información
-redundante, algo a tener en cuenta al leer los filtros del dashboard.
+Industrial representó el 25,9\por{} de la población de Ingeniería y el 48,0\por{} de sus participantes. Al excluirlo, quedaron 795 participantes entre 36.299 estudiantes (2,19\por). Esa diferencia explica por qué el promedio de la facultad resulta poco informativo para planear una intervención común. Sistemas y Civil, por ejemplo, reúnen más de 14.000 estudiantes históricos y presentan tasas cercanas al 2\por.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.80\textwidth]{fig_correlaciones.png}
-\caption{Matriz de correlaciones de variables numéricas (pregrado), incluyendo la
-etiqueta de participación.}
-\label{fig:corr}
-\end{figure}
+\newpage
+\subsection{Estrato, género y tipo de admisión}\label{social}
+La diferencia más marcada entre los grupos sociodemográficos se observó en el estrato. La tasa histórica pasó del 0,42\por{} en el estrato 1 al 9,48\por{} en el 6, una razón de 22,6 a 1. Los dos primeros estratos presentaron tasas muy próximas. El aumento fue más pronunciado a partir del estrato 4 (tabla~\ref{estratos}).
 
-\subsection{Indicadores principales}
-La Tabla~\ref{tab:indicadores} consolida los indicadores que alimentarán el módulo
-de resumen del dashboard (exportados en
-\texttt{reports/tables/indicadores\_principales.csv}).
-
-\begin{table}[H]
-\centering
-\caption{Indicadores principales de la fase de datos.}
-\label{tab:indicadores}
+\begin{minipage}{\linewidth}
+\captionof{table}{Participación histórica de pregrado según el estrato registrado.}\label{estratos}
 \small
-\begin{tabular}{l r}
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
 \toprule
-\textbf{Indicador} & \textbf{Valor} \\
+\clave{Estrato} & \clave{Estudiantes} & \clave{Participantes} & \clave{Tasa histórica}\\
 \midrule
-Estudiantes (universo)                 & 233\,987 \\
-Estudiantes de pregrado                & 140\,422 \\
-Participantes (total)                  & 8\,036 \\
-Participantes (pregrado)               & 5\,821 \\
-Tasa de participación global           & 3{,}43\% \\
-Tasa de participación en pregrado      & 4{,}15\% \\
-Eventos de movilidad                   & 9\,526 \\
-Año pico de eventos                    & 2025 \\
-Modalidad principal                    & Intercambio internacional \\
-Facultad con mayor tasa                & Administración \\
-Avance mediano de participantes        & 8{,}75 semestres \\
+1 & 5.714 & 24 & 0,42\por\\
+2 & 16.234 & 70 & 0,43\por\\
+3 & 25.136 & 236 & 0,94\por\\
+4 & 23.034 & 768 & 3,33\por\\
+5 & 16.541 & 1.036 & 6,26\por\\
+6 & 18.847 & 1.786 & 9,48\por\\
+Sin dato & 34.916 & 1.901 & 5,44\por\\
+\midrule
+\clave{Total} & \textbf{140.422} & \textbf{5.821} & \textbf{4,15\por}\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
+\end{minipage}
 
-% ======================================================================
-\section{Hallazgos e insights principales}
-\label{sec:insights}
-% ======================================================================
-Esta sección sintetiza los resultados del análisis exploratorio en hallazgos
-accionables para la Oficina de Internacionalización. Todas las cifras provienen
-del dataset analítico y son reproducibles con el pipeline; salvo indicación
-contraria, se refieren al subconjunto de \textbf{pregrado} ($140\,422$ estudiantes),
-foco del proyecto. Se reitera la advertencia metodológica: las relaciones
-reportadas son \emph{asociaciones} observadas en los datos, no relaciones causales.
+Entre las 105.506 personas con dato, los estratos 1 a 3 representaron el 44,6\por{} del estudiantado y el 8,4\por{} de los participantes (330 de 3.920). Los estratos 5 y 6 reunieron el 33,5\por{} del estudiantado y el 72,0\por{} de los participantes. Las tasas conjuntas fueron 0,70\por{} y 7,97\por{}, respectivamente. La falta de estrato afectó al 24,9\por{} del pregrado y al 32,7\por{} de quienes participaron. Esta cobertura desigual limita la generalización de las proporciones.
 
-\subsection*{Insight 1 --- La participación es minoritaria y muy concentrada}
-Solo el $4{,}15\%$ de los estudiantes de pregrado registra alguna experiencia de
-internacionalización. Además, la participación está \textbf{fuertemente
-concentrada}: las tres facultades con más participantes ---Ingeniería,
-Administración y Arquitectura y Diseño--- reúnen el $66\%$ de todos los
-participantes de pregrado, y las cinco primeras, el $84\%$.
-\emph{Implicación:} las estrategias de promoción pueden segmentarse por unidad
-académica, y existe un amplio margen de crecimiento en las facultades hoy
-subrepresentadas.
+\grafico{estrato_facultades}{Porcentaje con movilidad dentro de cada cruce de facultad y estrato en pregrado. Se muestran las ocho unidades con más participantes. Un tono más oscuro indica una tasa mayor. Elaboración propia con los conteos del tablero.}{mapa}
 
-\subsection*{Insight 2 --- Volumen y propensión no coinciden}
-Conviene distinguir dos lecturas. \textbf{Ingeniería} aporta el mayor
-\emph{número} de participantes ($1\,529$) pero con una tasa baja ($3{,}1\%$),
-porque es una facultad muy grande. \textbf{Administración}, en cambio, tiene la
-\emph{tasa} más alta ($12{,}3\%$): proporcionalmente, es la facultad donde la
-movilidad está más instalada en la cultura del programa. La brecha entre la
-facultad de mayor y menor tasa (entre las grandes) supera un orden de magnitud.
-\emph{Implicación:} el dashboard permite alternar entre ``número'' y ``tasa''
-precisamente para no confundir tamaño con propensión al diseñar intervenciones.
+En las ocho unidades de la figura~\ref{mapa}, el estrato 6 registró una tasa mayor que el 1. En Ingeniería la diferencia fue de 8,70 puntos porcentuales y en Administración, de 14,70. La composición por facultades, por sí sola, no explica el contraste agregado. Algunas celdas tienen pocos participantes y sus tasas son sensibles a cambios pequeños en el recuento.
 
-\subsection*{Insight 3 --- Existe un marcado gradiente socioeconómico}
-La tasa de participación crece de forma monótona con el estrato: pasa de
-$\sim 0{,}4\%$ en estratos 1--2 a $9{,}5\%$ en estrato 6. Un estudiante de estrato
-6 participa cerca de \textbf{22 veces más} que uno de estrato 1--2. Este es el
-hallazgo de equidad más relevante del análisis: sugiere que el costo y las
-condiciones de la movilidad internacional podrían estar actuando como barrera
-para los estratos más bajos. \emph{Implicación:} es un insumo directo para
-políticas de becas o apoyos focalizados; debe comunicarse como una brecha a
-atender, nunca como un criterio de selección.
+Las mujeres registraron una tasa de 4,65\por{} (3.134 de 67.347) y los hombres de 3,68\por{} (2.687 de 73.019). Los 56 casos sin género informado carecían de registro de movilidad. La asociación con género ($V=0{,}02$) fue inferior a la de admisión ($0{,}08$), facultad ($0{,}14$) y estrato ($0{,}15$). Estas medidas resumen el conjunto de categorías, incluidos los faltantes codificados como categoría propia.
 
-\subsection*{Insight 4 --- Brecha de género moderada pero consistente}
-Las mujeres participan más que los hombres ($4{,}7\%$ frente a $3{,}7\%$) y
-representan el $54\%$ de los participantes de pregrado. La diferencia es menor que
-la socioeconómica, pero estable.
+\newpage
+\subsection{Desempeño académico y factores asociados}\label{academico}
+Los participantes presentaron un PGA medio de 4,14 frente a 3,81 entre quienes no tenían registro. La diferencia de 0,33 puntos tuvo un intervalo de confianza del 95\por{} de 0,32 a 0,34. Al comparar la posición relativa dentro del programa, la distancia fue de 21,94 puntos de percentil (IC del 95\por{} de 21,30 a 22,58). La tabla~\ref{academicas} permite contrastar estas diferencias en una escala común.
 
-\subsection*{Insight 5 --- La movilidad ocurre en etapas avanzadas de la carrera}
-El $89\%$ de los participantes tiene siete o más semestres de avance al momento de
-su primera experiencia (avance mediano $8{,}8$ semestres, frente a $8{,}0$ en no
-participantes, con una distribución mucho más concentrada). La movilidad es,
-típicamente, una decisión de segunda mitad de carrera. \emph{Implicación:} las
-campañas de información son más pertinentes dirigidas a estudiantes de semestres
-intermedios, antes de esa ventana.
-
-\subsection*{Insight 6 --- Perfil académico más alto entre participantes}
-Los participantes tienden a tener mejor desempeño: su PGA mediano es $4{,}2$ (vs.
-$3{,}8$) y, sobre todo, el $77\%$ se ubica por encima de la mediana de su programa
-en percentil de PGA (y el $46\%$, por encima del percentil 75). También ingresaron
-con mejores puntajes (ICFES total e inglés). \emph{Implicación:} el buen
-desempeño se asocia con mayor participación; queda abierto para la Oficina
-indagar si esto refleja requisitos académicos de los programas de movilidad o
-autoselección de los estudiantes.
-
-\subsection*{Insight 7 --- El intercambio domina, pero hay diversidad de formatos}
-El $81\%$ de los eventos son intercambios internacionales; les siguen la doble
-titulación ($8{,}6\%$), el viaje internacional de estudio ($5{,}9\%$) y la semana
-internacional ($4{,}2\%$). El intercambio virtual es marginal ($0{,}3\%$) y aparece
-casi exclusivamente alrededor de 2020--2021. La movilidad recurrente existe pero es
-poco frecuente: solo el $12{,}7\%$ de los participantes registra más de una
-experiencia.
-
-\subsection*{Insight 8 --- Choque de la pandemia y recuperación con rebote}
-La movilidad promedió $\sim 414$ eventos anuales entre 2015 y 2019, cayó un
-$43\%$ en 2020 y promedió apenas $\sim 262$ en 2020--2021, para recuperarse con
-fuerza desde 2022 ($\sim 558$ anuales en 2022--2025) y superar en $\sim 31\%$ el
-nivel prepandemia hacia 2023. \emph{Implicación:} la demanda de movilidad no solo
-se recuperó sino que creció, lo que es relevante para la planeación de capacidad
-de la Oficina.
-
-\subsection*{Insight 9 --- El mayor potencial de crecimiento está en Ingeniería}
-Cruzando volumen y propensión (matriz de oportunidad del dashboard), Ingeniería
-destaca como la mayor oportunidad absoluta: concentra más de $71\,000$ estudiantes
-que aún no participan, con una tasa de apenas $2{,}5\%$. Elevar modestamente esa
-tasa movilizaría a cientos de estudiantes adicionales. \emph{Implicación:} una
-intervención focalizada en las facultades grandes y de baja propensión
-(Ingeniería, Ciencias, Medicina) tendría más impacto absoluto que reforzar las que
-ya participan mucho.
-
-\subsection*{Insight 10 --- La brecha socioeconómica persiste dentro de las facultades}
-El gradiente por estrato no es un artefacto de la composición por facultad: se
-reproduce \emph{dentro} de cada una. Por ejemplo, en Administración la tasa va de
-$1{,}1\%$ (estrato 1) a $15{,}8\%$ (estrato 6). Es decir, incluso comparando
-estudiantes del mismo programa, el estrato sigue asociado con la participación.
-\emph{Implicación:} refuerza que la barrera es probablemente económica y no solo
-de oferta por facultad.
-
-\subsection*{Insight 11 --- Cada facultad tiene su ``estilo'' de movilidad}
-La composición de modalidades difiere marcadamente por facultad. Ingeniería y
-Economía concentran su movilidad en el intercambio internacional
-($80\%$ y $96\%$ respectivamente), mientras que Administración diversifica mucho
-más: solo el $59\%$ son intercambios y el resto se reparte entre viajes
-internacionales de estudio ($18\%$), semanas internacionales ($13\%$) y doble
-titulación ($10\%$). \emph{Implicación:} las estrategias de promoción y los
-convenios pueden adaptarse al formato predominante de cada facultad.
-
-\subsection*{Insight 12 --- Leve preferencia por el segundo semestre y alta tasa de finalización}
-La movilidad se reparte de forma relativamente pareja entre semestres, con una
-ligera preferencia por el segundo ($52\%$ vs.\ $48\%$). Y, de forma tranquilizadora,
-el $95\%$ de las experiencias de movilidad se aprueban (apenas un $2{,}8\%$ queda
-``no terminada''), lo que indica que, una vez iniciada, la experiencia se completa
-satisfactoriamente en la gran mayoría de los casos.
-
-\subsection*{Síntesis}
-En conjunto, el perfil típico del participante de pregrado es un estudiante de
-estrato alto, en la segunda mitad de la carrera, con desempeño por encima de la
-mediana de su programa, que realiza un intercambio internacional y lo completa con
-éxito. Los dos frentes con mayor potencial de política son la \textbf{equidad
-socioeconómica} (reducir la brecha por estrato, que persiste incluso dentro de
-cada facultad) y la \textbf{ampliación hacia facultades grandes de baja propensión}
-como Ingeniería. Todos estos hallazgos son explorables de forma interactiva en el
-dashboard (Sección~\ref{sec:dashboard}), que incluye vistas específicas para cada
-pregunta de negocio.
-
-% ======================================================================
-\section{Análisis comparativo inferencial (participantes vs. no participantes)}
-\label{sec:comparativo}
-% ======================================================================
-Esta sección profundiza, con un enfoque inferencial, en la pregunta de
-perfilamiento: \emph{¿qué distingue a quienes participan en internacionalización
-de quienes no?} Todas las cifras que aparecen aquí provienen de una \textbf{única
-fuente de cálculo} (\texttt{src/comparative\_stats.py}), la misma que alimenta el
-dashboard interactivo; las figuras y tablas se generan con el notebook
-\texttt{06\_comparativo\_inferencial} y el texto de síntesis se interpola
-automáticamente desde esos mismos resultados. En consecuencia, las magnitudes del
-informe y de la herramienta web son, por construcción, idénticas.
-
-\input{tablas/comparativo_narrativa.tex}
-
-\subsection{Enfoque: tamaño del efecto por encima de la significancia}
-Con un tamaño muestral tan grande ($n_{\text{part}} = 5\,821$ frente a
-$n_{\text{no}} = 134\,601$ en pregrado), prácticamente cualquier diferencia
-resulta estadísticamente ``significativa''. Por eso el análisis se ancla en el
-\textbf{tamaño del efecto} ---la $d$ de Cohen para variables numéricas y la $V$ de
-Cramér para categóricas--- y reporta los $p$-valores (de la $t$ de Welch y de
-Mann-Whitney) solo como respaldo, ya corregidos por comparaciones múltiples
-mediante Benjamini-Hochberg (FDR). Se mantiene el encuadre \emph{asociativo}: las
-diferencias descritas son patrones observados, no relaciones causales.
-
-\subsection{Variables numéricas}
-La Figura~\ref{fig:comp-boxplots} compara, mediante diagramas de caja (con bigotes
-de Tukey), la distribución de las variables numéricas de mayor efecto entre ambos
-grupos; la Figura~\ref{fig:comp-cohend} ordena todas las variables por su $d$ de
-Cohen. La Tabla~\ref{tab:comparativo-num} detalla medias por grupo, diferencia,
-intervalo de confianza al 95\%, $d$ de Cohen y los $p$-valores.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_comparativo_boxplots.png}
-\caption{Distribución comparada (bigotes de Tukey) de las variables numéricas con
-mayor tamaño de efecto, participantes vs. no participantes.}
-\label{fig:comp-boxplots}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\textwidth]{fig_comparativo_cohend.png}
-\caption{Tamaño del efecto ($d$ de Cohen) por variable numérica. Un valor positivo
-indica una media mayor entre participantes. Las líneas marcan los umbrales
-convencionales 0{,}2 / 0{,}5 / 0{,}8.}
-\label{fig:comp-cohend}
-\end{figure}
-
-\input{tablas/comparativo_numericas.tex}
-
-Las diferencias de mayor magnitud se concentran en variables de \textbf{trayectoria
-y desempeño} (número de opciones inscritas, créditos aprobados, percentil de PGA,
-PGA y avance), todas a favor de los participantes. El perfil de ingreso (ICFES)
-muestra efectos de menores a moderados.
-
-\subsection{Variables categóricas}
-La Figura~\ref{fig:comp-cramersv} resume la asociación de cada variable categórica
-con la participación mediante la $V$ de Cramér; la
-Tabla~\ref{tab:comparativo-cat} acompaña con el estadístico chi-cuadrado, grados de
-libertad y $p$-valores corregidos.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\textwidth]{fig_comparativo_cramersv.png}
-\caption{Asociación de cada variable categórica con la participación ($V$ de
-Cramér). Las líneas marcan los umbrales 0{,}10 / 0{,}20 / 0{,}30.}
-\label{fig:comp-cramersv}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Asociación de variables categóricas con la participación.}
-\label{tab:comparativo-cat}
+\begin{minipage}{\linewidth}
+\captionof{table}{Medias de pregrado y diferencias estandarizadas, ordenadas por magnitud.}\label{academicas}
 \small
-\input{tablas/comparativo_categoricas.tex}
-\end{table}
-
-El estrato social es la variable de equidad con mayor asociación, coherente con el
-gradiente socioeconómico descrito en la Sección~\ref{sec:insights}; la asociación
-con el género es trivial.
-
-\subsection{Modelo logístico multivariado (aproximación)}
-Como lectura multivariada complementaria se ajustó una regresión logística
-(\texttt{scikit-learn}, sin regularización, ponderada por clase) sobre predictores
-estandarizados, con intervalos de confianza por \emph{bootstrap}. La
-Tabla~\ref{tab:comparativo-log} presenta los \emph{odds ratios} y sus intervalos.
-
-\begin{table}[H]
-\centering
-\caption{Odds ratios del modelo logístico multivariado (predictores
-estandarizados). Intervalos de confianza al 95\% por bootstrap.}
-\label{tab:comparativo-log}
-\small
-\input{tablas/comparativo_logistica.tex}
-\end{table}
-
-\textbf{Advertencia de aproximación.} El modelo se ofrece como ayuda a la
-interpretación, no como instrumento predictivo: se ajusta por caso completo
-(\emph{listwise}), los intervalos provienen de bootstrap y \textbf{no se reportan
-$p$-valores analíticos} (no se emplea \texttt{statsmodels}). Los \emph{odds ratios}
-deben leerse como asociaciones ajustadas, condicionadas a los predictores
-incluidos.
-
-\subsection{Equidad, limitaciones y encuadre}
-El análisis confirma que las mayores diferencias entre grupos son de desempeño y
-trayectoria, mientras que la dimensión socioeconómica (estrato) aporta la
-asociación de equidad más relevante. Tres salvaguardas enmarcan la lectura:
-(i)~todo se reporta como \textbf{asociación}, nunca como causa; (ii)~se aplica
-\textbf{supresión de categorías con $n < 30$} y solo se publican agregados
-(minimización de datos, sin mínimos/máximos crudos); y (iii)~el gradiente por
-estrato debe comunicarse como una \textbf{brecha a atender} con apoyos focalizados,
-jamás como criterio de selección de estudiantes.
-
-\subsection{Evolución temporal de la composición de participantes}
-\label{sec:historico}
-Como complemento longitudinal al perfilamiento anterior, esta subsección examina
-cómo ha cambiado la \textbf{composición de los participantes} a lo largo de los
-años. La única variable temporal fina a nivel estudiante es el \emph{año de la
-primera movilidad}, que \textbf{solo existe para quienes participan}; por eso todas
-las cifras se leen como la \emph{composición interna de cada cohorte anual de
-participantes} (p.\,ej. qué porcentaje de los participantes de un año pertenecía a
-cada estrato) o como el \emph{perfil académico medio} de esas cohortes, y
-\textbf{no} como la proporción de cada grupo de la población que participó. Las
-figuras y tablas se generan con el notebook
-\texttt{07\_historico\_evolucion} desde la \textbf{misma fuente de cálculo}
-(\texttt{src/historical\_stats.py}) que alimenta el dashboard, con redondeo único;
-una celda de verificación detiene el \emph{build} si las cifras del informe
-divergen de las de la herramienta web. Se conservan los años con volumen suficiente
-($n \geq 30$, a partir de 2012) y se excluyen las categorías ``Sin dato'',
-renormalizando cada año a 100\,\%.
-
-\input{tablas/historico_narrativa.tex}
-
-La Figura~\ref{fig:hist-estrato} muestra el caso guía: la composición por estrato
-social de cada cohorte anual de participantes. Las
-Figuras~\ref{fig:hist-genero}, \ref{fig:hist-facultad} y \ref{fig:hist-modalidad}
-repiten el ejercicio para género, facultad (las ocho de mayor volumen más
-``Otras'') y modalidad de movilidad, y la Figura~\ref{fig:hist-numericas} resume el
-perfil académico medio (PGA, ICFES y avance) por año.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_hist_estrato.png}
-\caption{Composición de los participantes por estrato social, según el año de la
-primera movilidad (porcentaje dentro de cada año, participantes con dato de
-estrato).}
-\label{fig:hist-estrato}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_hist_genero.png}
-\caption{Composición de los participantes por género, según el año de la primera
-movilidad.}
-\label{fig:hist-genero}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_hist_facultad.png}
-\caption{Composición de los participantes por facultad (ocho de mayor volumen más
-``Otras''), según el año de la primera movilidad.}
-\label{fig:hist-facultad}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_hist_modalidad.png}
-\caption{Composición de los participantes por modalidad de movilidad, según el año
-de la primera movilidad.}
-\label{fig:hist-modalidad}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_hist_numericas.png}
-\caption{Perfil académico medio de las cohortes de participantes por año: PGA medio
-(eje izquierdo, escala 0--5) e ICFES y semestre de avance medios (eje derecho).}
-\label{fig:hist-numericas}
-\end{figure}
-
-La Tabla~\ref{tab:hist-estrato} detalla la composición por estrato y año, y la
-Tabla~\ref{tab:hist-num} resume el perfil académico medio por año.
-
-\input{tablas/historico_estrato.tex}
-
-\begin{table}[H]
-\centering
-\caption{Perfil académico medio de las cohortes de participantes por año.}
-\label{tab:hist-num}
-\small
-\input{tablas/historico_numericas.tex}
-\end{table}
-
-\textbf{Encuadre y limitaciones.} Los cambios de composición descritos son
-\textbf{asociaciones} observadas, no relaciones causales. Al no existir un
-denominador temporal para los no participantes, estas series \textbf{no} miden la
-proporción de cada grupo que participó, sino cómo se reparte internamente cada
-cohorte anual de participantes; esa es la lectura correcta para no sobreinterpretar
-las tendencias.
-
-\subsubsection{Tasa de inicio de movilidad por año y grupo}
-\label{sec:historico-tasa}
-Las series de composición anteriores no tienen denominador poblacional: describen
-el reparto interno de los participantes de cada año, no qué fracción de cada grupo
-participó. Para complementar esa lectura con una \textbf{tasa} con denominador
-reconstruido se introduce un segundo eje, calculado por el módulo
-\texttt{src/historical\_rates.py} ---hermano de \texttt{historical\_stats.py}---
-que también alimenta la clave \texttt{historico\_tasas} del dashboard, con redondeo
-único y verificación de consistencia que detiene el \emph{build} ante cualquier
-divergencia web--informe.
-
-\textbf{Definición operacional del denominador.} Para cada año $Y$ se reconstruye el
-conjunto de estudiantes \textbf{activos}: aquellos con al menos un registro en
-\texttt{historial\_rendimiento} cuyo año sea $Y$ (clave estudiante más periodo, con
-el año derivado del formato \texttt{AAAASS}), contados una sola vez por estudiante y
-año. El \textbf{numerador} de cada grupo son los estudiantes activos en $Y$ cuyo
-\emph{año de primera movilidad} es exactamente $Y$. La tasa por grupo y año es
-$\text{tasa}_{\%} = 100 \cdot \text{num}/\text{den}$, siempre dentro de
-$[0, 100]$ porque el numerador es, por construcción, un \textbf{subconjunto} del
-denominador (ambos restringidos a activos). El encuadre es por tanto el de una
-\textbf{tasa de inicio de movilidad por año} ---un \emph{flujo} de inicios, no
-\emph{prevalencia} ni \emph{stock}---, calculada de forma independiente para cada
-grupo $\times$ año.
-
-\input{tablas/historico_tasas_narrativa.tex}
-
-\textbf{Limitaciones.} (i)~Las cohortes recientes están incompletas por el rezago en
-el registro de rendimiento y de eventos, por lo que la serie se recorta al rango
-2012--2023. (ii)~La condición de ``activo'' se aproxima por la presencia de un
-registro de rendimiento en el año, que es la mejor señal disponible de matrícula
-vigente pero no la equivale exactamente. (iii)~Se suprimen las celdas con
-denominador $<100$ (minimización y robustez del cociente) y se excluye de forma
-consistente la categoría ``Sin dato'' tanto en el numerador como en el denominador.
-(iv)~La tasa es una \textbf{asociación} observada entre pertenencia a un grupo y
-inicio de movilidad, \textbf{no} una relación causal. La
-Figura~\ref{fig:hist-tasa-estrato} muestra la evolución de esta tasa por estrato
-social, y la Tabla~\ref{tab:hist-tasa-estrato} detalla numerador, denominador y
-tasa por año y estrato.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_hist_tasa_estrato.png}
-\caption{Tasa de inicio de movilidad por año y estrato social: estudiantes activos
-(con registro de rendimiento) cuyo primer evento ocurrió en cada año sobre el total
-de estudiantes activos ese año, por estrato.}
-\label{fig:hist-tasa-estrato}
-\end{figure}
-
-\input{tablas/historico_tasas_estrato.tex}
-
-% ======================================================================
-\section{Caracterización de los participantes mediante clustering (K-means)}
-\label{sec:clustering}
-% ======================================================================
-Para caracterizar internamente a quienes \emph{sí} participan en
-internacionalización se aplicó un agrupamiento no supervisado \textbf{K-means}
-(\texttt{scikit-learn}, \emph{k-means++}, distancia euclídea) sobre los participantes
-de \textbf{pregrado} con datos completos. El modelo usa \textbf{cinco rasgos}
-académicos y demográficos ---PGA (último), percentil de PGA en el programa, semestre
-de avance, proporción de créditos aprobados y edad--- estandarizados con
-\texttt{StandardScaler} (media 0, desviación 1), de modo que todas pesen por igual.
-Se barrió el número de grupos en el rango $k=2\ldots10$ combinando el \textbf{método
-del codo} (inercia intra-cluster) con el \textbf{coeficiente de silueta} (estimado
-por submuestreo determinista), y se eligió el $k$ con la regla documentada (menor $k$
-con silueta cercana al máximo y sin grupos degenerados). El cálculo vive en el módulo
-\texttt{src.clustering\_participantes} y es la \textbf{fuente única} que alimenta por
-igual a este informe y al dashboard: nadie recalcula K-means en JavaScript ni en
-\LaTeX{}, y el redondeo se aplica una sola vez en Python. La narrativa que sigue
----con todas sus cifras--- se interpola automáticamente desde ese mismo cálculo.
-
-\input{tablas/clustering_narrativa.tex}
-
-\subsection{Selección del número de grupos}
-Las Figuras~\ref{fig:clustering-codo} y~\ref{fig:clustering-silueta} muestran,
-respectivamente, la inercia y la silueta media según $k$, con el $k$ elegido marcado.
-La silueta es una estimación por submuestreo determinista, no el valor exacto.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.82\textwidth]{fig_clustering_codo.png}
-\caption{Método del codo: inercia intra-cluster según el número de grupos $k$. La
-línea discontinua marca el $k$ seleccionado.}
-\label{fig:clustering-codo}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.82\textwidth]{fig_clustering_silueta.png}
-\caption{Coeficiente de silueta medio según el número de grupos $k$ (estimado por
-submuestreo determinista). La línea discontinua marca el $k$ seleccionado.}
-\label{fig:clustering-silueta}
-\end{figure}
-
-\subsection{Firmas y perfil de los grupos}
-El mapa de calor de la Figura~\ref{fig:clustering-heatmap} resume la \emph{firma} de
-cada grupo: el valor estandarizado ($z$) de su centroide por rasgo, en una rampa
-divergente centrada en $0$ (la media global). La Tabla~\ref{tab:clustering-perfiles}
-traduce esos centroides a unidades originales, junto al tamaño y peso relativo de
-cada grupo.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth]{fig_clustering_heatmap.png}
-\caption{Firmas de los centroides ($z$) por grupo y rasgo. Valores positivos
-(azules) indican rasgos por encima de la media global; negativos (rojos), por
-debajo.}
-\label{fig:clustering-heatmap}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Perfil de cada grupo: tamaño, peso relativo y centroide en unidades
-originales por los cinco rasgos de agrupamiento.}
-\label{tab:clustering-perfiles}
-\small
-\input{tablas/clustering_perfiles.tex}
-\end{table}
-
-La Figura~\ref{fig:clustering-perfil-externo} contrasta los grupos con variables
-\textbf{no} usadas en el agrupamiento (composición por género y media de ICFES de
-matemáticas). Los ejes de los componentes ICFES usan su rango observado ---no una
-escala $0$--$100$ arbitraria---, y las medias se acompañan de su cobertura.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{fig_clustering_perfil_externo.png}
-\caption{Perfilado externo de los grupos con variables ajenas al agrupamiento:
-composición por género y media de ICFES de matemáticas (eje en el rango observado,
-con cobertura anotada).}
-\label{fig:clustering-perfil-externo}
-\end{figure}
-
-El perfilado numérico detallado (ICFES y estrato) aparece en la
-Tabla~\ref{tab:clustering-icfes-estrato} y la composición por facultad de cada grupo
-en la Tabla~\ref{tab:clustering-categorico}.
-
-\begin{table}[H]
-\centering
-\caption{Perfil de ICFES y estrato por grupo: media sobre quienes tienen dato, con
-el número de casos con dato y la cobertura correspondiente.}
-\label{tab:clustering-icfes-estrato}
-\small
-\input{tablas/clustering_perfil_icfes_estrato.tex}
-\end{table}
-
-\input{tablas/clustering_perfil_categorico.tex}
-
-\textbf{Encuadre y salvaguardas.} (i)~Los grupos son \textbf{descriptivos}: resumen
-asociaciones observadas entre rasgos, \textbf{no} son categorías administrativas ni
-implican relaciones causales. (ii)~Todas las cifras son \textbf{agregados} (centroides,
-medias, conteos y porcentajes); nunca se publica la asignación de grupo de un
-estudiante, y las categorías con $n<30$ se agregan en ``Otras'' por privacidad
-(Ley~1581). (iii)~Las medias de ICFES y de estrato tienen \textbf{cobertura parcial} y
-deben leerse junto a su porcentaje de dato disponible; en particular, la media de
-estrato es un \textbf{indicador ordinal} orientativo, no una magnitud de intervalo.
-
-% ======================================================================
-\section{Reorientación del alcance: foco descriptivo}
-\label{sec:reorientacion}
-% ======================================================================
-Tras el análisis exploratorio y en acuerdo con la dirección del proyecto, se
-decidió \textbf{reorientar el alcance hacia un producto descriptivo y
-exploratorio}, dejando fuera del alcance la construcción de modelos predictivos.
-El objetivo pasa a ser una herramienta que permita a la Oficina de
-Internacionalización \emph{explorar y visualizar} la participación con el mayor
-grado de interactividad y granularidad de filtrado posible.
-
-\textbf{Justificación de la decisión.} (i)~El valor principal para la Oficina está
-en responder de forma autónoma las preguntas PA1--PA6 (quiénes, cuándo, dónde y en
-qué modalidad participan los estudiantes), que son descriptivas. (ii)~Un modelo
-predictivo introduce riesgos de interpretación (confundir asociación con causa) y
-de uso indebido sobre estudiantes individuales, en tensión con el principio de no
-presentar decisiones automáticas y con la minimización de datos. (iii)~La tasa de
-participación baja ($\sim 4\%$) hace que un clasificador aporte poco valor
-accionable frente a un buen tablero descriptivo. En consecuencia, la pregunta PA7
-se reformula como una pregunta \emph{descriptiva} de perfilamiento ---\,¿qué
-características distinguen a los participantes?\,--- ya respondida en la
-Sección~\ref{sec:eda-perfil} mediante comparación de grupos, sin necesidad de un
-modelo. El trabajo de datos de las semanas 4--9 (señal, dataset, EDA) sigue siendo
-el insumo directo del tablero.
-
-% ======================================================================
-\section{Diseño e implementación del dashboard}
-\label{sec:dashboard}
-% ======================================================================
-El producto central es un \textbf{dashboard web interactivo} que materializa el
-principio de exploración de Shneiderman ---\,visión general primero, luego zoom y
-filtro, y detalle bajo demanda\,--- \cite{shneiderman1996}, con un diseño orientado
-a las tareas del usuario y no a la estructura interna de los datos
-\cite{munzner2014}.
-
-\subsection{Arquitectura}
-Se adoptó una arquitectura \textbf{sin servidor} (\emph{client-side}) compuesta por
-dos piezas:
-
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Capa de datos (Python).} El módulo
-    \texttt{src/export\_dashboard.py} transforma el dataset analítico en un
-    \textbf{cubo pre-agregado} y lo exporta como un único archivo JSON
-    (\texttt{dashboard/public/data.json}). Cada fila del cubo es una combinación
-    única de dimensiones y lleva el número de estudiantes y de participantes. El
-    cubo combina \textbf{diez dimensiones categóricas} ---incluida una dimensión
-    \emph{resultado} de la experiencia, derivada del resultado académico del primer
-    evento de movilidad de cada estudiante--- con \textbf{siete dimensiones
-    numéricas discretizadas} (PGA, semestre de avance, puntaje ICFES total, edad y
-    el puntaje ICFES por materia: matemáticas, lectura crítica e inglés), estas
-    últimas guardadas como enteros en una rejilla fina (p.\,ej. PGA en pasos de
-    $0{,}25$; ICFES por materia en pasos de $10$~puntos) para habilitar
-    \emph{sliders} de rango sin perder la capacidad de \emph{cross-filtering}
-    exacto. El cubo resultante tiene $131\,078$ celdas y pesa $\sim 7{,}3$~MB, que
-    se reducen a $\sim 0{,}63$~MB al comprimir con gzip. El crecimiento frente a la
-    versión inicial (nueve dimensiones categóricas y cuatro numéricas, $\sim
-    3{,}5$~MB) proviene de la explosión combinatoria al añadir las tres dimensiones
-    de ICFES por materia y la dimensión \emph{resultado}; se considera aceptable
-    porque lo relevante en la transferencia es el tamaño comprimido ($0{,}63$~MB,
-    muy ligero) y un JSON de $\sim 7{,}3$~MB se analiza sin dificultad en el
-    navegador. El paso de $10$~puntos en las dimensiones ICFES por materia es un
-    compromiso deliberado para acotar ese crecimiento conservando una granularidad
-    útil en los \emph{sliders}.
-    \item \textbf{Capa de presentación (React + Vite).} Una aplicación de página
-    única construida con React y la biblioteca de gráficos \emph{Recharts},
-    elegida por su bajo peso e interactividad nativa (\emph{hover}, \emph{tooltips}).
-    El \emph{bundle} de producción pesa $\sim 185$~KB comprimido, acorde con el
-    requisito de una herramienta ligera. El navegador recalcula todos los
-    indicadores sumando las celdas del cubo que satisfacen los filtros activos.
-\end{enumerate}
-
-\textbf{Decisión clave (cubo agregado vs. microdatos).} En lugar de enviar los
-$233\,987$ registros individuales al navegador, se envía el cubo agregado. Esto
-(i)~mantiene la aplicación ligera, (ii)~permite filtrar por \emph{cualquier}
-combinación de dimensiones del lado del cliente, sin latencia de red, y
-(iii)~respeta el principio de minimización: \textbf{no se exponen registros
-individuales}, solo conteos agregados, en coherencia con la Ley 1581 de 2012
-\cite{ley1581,decreto1377}.
-
-\subsection{Dimensiones de filtrado}
-El tablero expone dos tipos de filtros con \emph{cross-filtering} en vivo:
-
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Ocho filtros categóricos de selección múltiple}: nivel académico,
-    facultad, programa, género, estrato social, tipo de admisión, estado académico
-    y modalidad de movilidad. Junto a cada opción se muestra un conteo contextual
-    que, por decisión de diseño, indica el número de estudiantes \textbf{con
-    experiencia de internacionalización} (participantes) ---no el total--- bajo el
-    resto de filtros activos, de modo que el usuario vea de inmediato dónde se
-    concentra la movilidad.
-    \item \textbf{Siete \emph{sliders} de rango} para las variables numéricas: los
-    cuatro originales (PGA, semestre de avance, puntaje ICFES total y edad) más tres
-    \emph{sliders} de ICFES por materia ---matemáticas, lectura crítica e inglés---,
-    que permiten acotar la selección por el desempeño en cada prueba individual.
-    Cada \emph{slider} tiene doble
-    manija y, además, \textbf{campos de entrada manual en ambos extremos}: el
-    usuario puede escribir un valor exacto, que se valida contra el rango real de la
-    variable y se ajusta al paso de la rejilla. Un control adicional permite incluir
-    o excluir a los estudiantes sin dato en esa variable.
-\end{itemize}
-
-Cualquier combinación de filtros recalcula instantáneamente los indicadores y
-gráficos.
-
-\subsection{Componentes de visualización}
-El tablero se organiza alrededor de las preguntas analíticas
-(Tabla~\ref{tab:modulos}), agrupadas en cuatro bloques: indicadores (KPI),
-\emph{participantes vs.\ no participantes}, \emph{distribuciones numéricas} y
-\emph{rankings por categoría}. Mejoras de legibilidad e interactividad:
-
-\begin{itemize}[leftmargin=*]
-    \item Cada barra muestra su valor \textbf{siempre visible} como etiqueta, no
-    solo al pasar el mouse.
-    \item Cada gráfico de ranking exhibe una etiqueta de \textbf{Total} (suma de
-    todas las categorías), como anotación y no como una barra adicional.
-    \item Los gráficos de ranking permiten alternar la métrica entre número de
-    estudiantes, número de participantes y tasa (\%).
-    \item Las comparaciones \emph{participantes vs.\ no participantes} muestran, para
-    cada categoría, qué porcentaje de cada grupo cae en ella, revelando en qué se
-    diferencian ambos grupos.
-    \item Las distribuciones numéricas combinan barras (número de estudiantes) con
-    una línea de tasa de participación en doble eje; esa línea usa un color de alto
-    contraste que la distingue de las barras (incluida la distribución de edad, en
-    ámbar) y se acompaña de una \textbf{línea punteada de \emph{baseline}} que marca
-    la tasa promedio de la selección, de modo que cada tramo se lea frente a esa
-    referencia y no en abstracto.
-    \item Se conservan los \emph{tooltips} de \emph{hover} con el detalle, y el clic
-    sobre una barra de facultad o programa aplica el filtro correspondiente.
-    \item \textbf{Botones de ayuda contextual} (ícono ``?'' enfocable y operable por
-    teclado) en las vistas analíticas de la pestaña \emph{Insights} ---en particular
-    la $d$ de Cohen y la regresión logística (\emph{odds ratios})--- explican, en
-    lenguaje llano, qué mide cada indicador y cómo leerlo (magnitud del efecto, o que
-    un $OR>1$ se asocia con mayor participación y un intervalo que cruza $1$ es no
-    concluyente), siempre en clave de \emph{asociación} y no de causa.
-    \item Los \emph{boxplots} comparativos permiten \textbf{\emph{hover} por caja}
-    con los cinco números del resumen (bigote inferior, Q1, mediana, Q3 y bigote
-    superior) y el $n$ del grupo; además, las variables con mínimo físico cero
-    (opciones inscritas, créditos aprobados y semestre de avance) fijan el eje en $0$
-    y ya no muestran valores negativos espurios.
-    \item El \emph{scatter} de oportunidad usa \textbf{escala logarítmica} en el eje
-    de estudiantes para separar las facultades que antes se apiñaban, y la selección
-    del número de grupos del \emph{clustering} muestra el eje $k=2\ldots10$ completo.
-    \item Un \textbf{\emph{scatter} 2D de los grupos del \emph{clustering}} permite
-    elegir qué rasgo va en cada eje (entre PGA, percentil de PGA, semestre de avance,
-    proporción de créditos aprobados y edad) y colorea cada punto por su grupo, para
-    ver visualmente la separación entre perfiles. Se dibuja sobre una
-    \textbf{submuestra determinista de a lo sumo $3\,000$ participantes de pregrado}
-    del agrupamiento ---no sobre microdatos individuales---, en coherencia con la
-    minimización de datos (Ley~1581 de 2012).
-\end{itemize}
-
-\begin{table}[H]
-\centering
-\caption{Módulos del dashboard y preguntas analíticas que responden.}
-\label{tab:modulos}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{7.6cm} c}
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
 \toprule
-\textbf{Componente} & \textbf{Qué muestra} & \textbf{PA} \\
+& \multicolumn{2}{c}{\clave{Con registro}} & \multicolumn{2}{c}{\clave{Sin registro}} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\clave{Variable} & \clave{Media} & $n$ & \clave{Media} & $n$ & \clave{$d$}\\
 \midrule
-Indicadores (KPI) & Estudiantes de la selección, participantes, tasa y eventos. & — \\
-Serie temporal & Movilidad por año (con franja de pandemia). & PA1 \\
-Donut de composición & Participantes vs.\ no participantes en la selección. & PA5 \\
-Perfil comparado (estrato, facultad, tipo de admisión) & \% de cada grupo (participa / no participa) por categoría. & PA5--PA6 \\
-Distribución de PGA / avance / ICFES / edad & Barras (estudiantes) + línea de tasa, doble eje. & PA4--PA6 \\
-Ranking por facultad & Participación por facultad; clic para filtrar. & PA2 \\
-Ranking por programa & Top programas de la selección; clic para filtrar. & PA2 \\
-Modalidades & Composición por tipo de experiencia. & PA3 \\
-Modalidades en el tiempo & Área apilada por modalidad y año (Explorador, filtrable). & PA3 \\
-Ranking por tipo de admisión / género / nivel & Participación por esas dimensiones. & PA6 \\
-Matriz de oportunidad & Volumen vs.\ tasa por facultad (burbuja = no participantes). & PN1 \\
-Mapa de calor facultad~$\times$~estrato & Tasa de participación cruzada. & PN2 \\
-Modalidad por facultad & Composición (\%) de modalidad por facultad. & PN3 \\
-Estacionalidad & Eventos por año y semestre (1.\textordmasculine{} vs 2.\textordmasculine{}). & PN4 \\
-Resultado de la experiencia & \% de experiencias aprobadas / no terminadas (Explorador, filtrable). & PN5 \\
+Opciones inscritas & 0,63 & 5.821 & 0,14 & 134.601 & 1,07\\
+Créditos aprobados & 160,68 & 5.820 & 111,00 & 69.418 & 0,76\\
+Percentil del PGA en el programa & 67,73 & 5.816 & 45,79 & 57.412 & 0,75\\
+Último PGA & 4,14 & 5.820 & 3,81 & 69.418 & 0,68\\
+Saber 11, inglés & 84,62 & 2.675 & 77,44 & 74.280 & 0,56\\
+Avance en semestres & 8,87 & 5.816 & 6,93 & 57.412 & 0,53\\
+Saber 11, puntaje global & 368,44 & 2.718 & 354,33 & 74.584 & 0,35\\
+Saber 11, matemáticas & 73,63 & 5.055 & 71,22 & 116.319 & 0,20\\
+Edad en la ficha, años & 30,85 & 5.820 & 30,06 & 134.303 & 0,07\\
+Saber 11, lectura crítica & 66,79 & 5.055 & 66,93 & 116.323 & $-0{,}01$\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
+\nota{Cada $n$ corresponde a casos con dato. Una $d$ positiva indica una media mayor entre participantes. Las diferencias se calcularon antes del redondeo. Cálculos del cuaderno 06 y del bloque comparativo del tablero.}
+\end{minipage}
 
-\noindent Las últimas cinco filas responden \emph{preguntas de negocio} (PN)
-adicionales, orientadas a la planeación de la Oficina:
+La mayor diferencia estandarizada se observó en opciones inscritas, pese a que la mediana fue cero en ambos grupos. La asimetría de esta variable aconseja interpretar la media junto con su distribución. En Saber 11, inglés mostró una diferencia de 7,18 puntos, mientras que en lectura crítica el intervalo de la diferencia incluyó cero (de $-0{,}38$ a $0{,}11$). El contraste de inglés solo cubrió al 46,0\por{} de participantes.
 
-\begin{description}[leftmargin=1.4cm,style=nextline]
-    \item[PN1] ¿Dónde está el mayor potencial de crecimiento?
-    \item[PN2] ¿La brecha socioeconómica se repite dentro de cada facultad?
-    \item[PN3] ¿Qué modalidad de movilidad prefiere cada facultad?
-    \item[PN4] ¿Hay un semestre preferido para salir de movilidad?
-    \item[PN5] ¿Los estudiantes completan satisfactoriamente la experiencia?
-\end{description}
+\grafico{asociaciones_ajustadas}{Modelo logístico en 31.076 casos completos de pregrado. Los segmentos representan intervalos del 95\por{} por remuestreo. La línea en 1 indica ausencia de asociación ajustada.}{modelo}
 
-\subsection{Decisiones de diseño, accesibilidad y UX}
-Sobre la versión base del tablero se incorporó un conjunto de mejoras de
-usabilidad y accesibilidad, orientadas a reducir la carga cognitiva, acelerar la
-construcción de selecciones y garantizar que la interfaz sea operable por teclado.
-Las decisiones y su justificación se resumen a continuación.
+En el modelo conjunto, el avance y el PGA mostraron las mayores asociaciones positivas (figura~\ref{modelo}). Una desviación estándar adicional de avance correspondió a multiplicar por 2,53 los momios estimados de registrar movilidad. Este cociente no equivale a multiplicar la probabilidad por 2,53. El modelo cubrió el 22,1\por{} de pregrado y no incluyó estrato ni facultad. Por ello, no permite establecer si la brecha socioeconómica persiste al igualar el desempeño.
 
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Acciones ``Seleccionar todo'' / ``Ninguno'' por filtro
-    categórico.} Cada grupo de filtro ofrece dos botones que permiten marcar o
-    desmarcar en bloque sus opciones, evitando el clic repetido cuando una
-    selección es amplia. Por coherencia con el buscador, ``Seleccionar todo'' opera
-    \emph{solo sobre las opciones visibles} ---esto es, las que superan el conteo
-    contextual y, si hay texto de búsqueda, las que coinciden con él---, de modo que
-    el usuario controle con precisión qué se añade. Se implementaron como elementos
-    \texttt{<button>} reales (no \texttt{<span>} con manejador de clic), de forma
-    que sean enfocables y activables por teclado; ``Ninguno'' se deshabilita cuando
-    no hay nada seleccionado.
-    \item \textbf{Buscador automático en filtros con muchas categorías.} En lugar de
-    una lista fija de dimensiones con buscador, este se habilita por una regla de
-    umbral: una dimensión muestra campo de búsqueda cuando su catálogo supera las
-    \textbf{8 opciones}, \emph{salvo} las dimensiones de la lista de exclusión
-    (\texttt{genero}, \texttt{estrato} y \texttt{nivel}). La exclusión es necesaria
-    porque \texttt{nivel} supera el umbral en número de entradas del codebook pero
-    en la práctica tiene pocas opciones relevantes; forzar allí un buscador solo
-    añadiría ruido visual. Con esta regla el buscador aparece en facultad, programa,
-    tipo de admisión y estado, y se omite en género, estrato, nivel y modalidad.
-    \item \textbf{Slider de rango temporal (año de movilidad).} El año de movilidad
-    se filtra con un control de rango de \emph{doble manija} en lugar de una lista de
-    casillas año por año: un rango continuo comunica mejor la intención
-    ``desde--hasta'' y evita decenas de clics para seleccionar un periodo. El control
-    traduce internamente el rango $[\text{desde},\text{hasta}]$ al conjunto de
-    índices del codebook \texttt{anio\_mov} que caen dentro de él, e incluye una
-    casilla ``Incluir sin año/N/A'' para decidir si las observaciones sin año entran
-    en la selección. Cuando el rango cubre todos los años y se incluye N/A, no se
-    aplica filtro (para no sobre-filtrar). El botón global de reinicio limpia también
-    este filtro.
-    \item \textbf{Preguntas de negocio que ahora responden a los filtros.} La
-    \emph{matriz de oportunidad por facultad} y el \emph{mapa de calor
-    facultad~$\times$~estrato} se recalculan en el cliente a partir de la selección
-    activa, de modo que acompañan cualquier combinación de filtros. Para la matriz de
-    oportunidad se descartan las facultades con menos de \textbf{50 estudiantes} en
-    la selección ---para evitar tasas ruidosas de cohortes diminutas---, umbral que se
-    omite cuando la selección total es pequeña (menos de 200 estudiantes) para no
-    vaciar el gráfico; la línea de referencia de ``media'' pasa a ser la \textbf{tasa
-    de la selección}, coherente con que el resto del tablero responde a los filtros.
-    \item \textbf{Mapa de calor de brecha socioeconómica que respeta el filtro de
-    nivel.} El mapa de calor facultad~$\times$~estrato se recalcula a partir de la
-    selección activa y ahora respeta el \emph{filtro de nivel académico} (y los demás
-    filtros del panel) en lugar de forzar siempre \emph{pregrado}. Antes el cálculo
-    recortaba las filas a pregrado de forma incondicional, por lo que cambiar el
-    filtro de nivel ---por ejemplo, ``todo menos maestría''--- no alteraba la vista;
-    al eliminar ese recorte duplicado, el mapa refleja exactamente la selección del
-    usuario. Además, las observaciones con estrato \emph{``Sin dato''} ---un valor
-    legítimo del catálogo, distinto del centinela de dato faltante numérico--- se
-    muestran en su propia columna del eje de estratos en lugar de desaparecer.
-    \item \textbf{Composición de modalidades por año y resultado de la experiencia,
-    ahora filtrables en el Explorador.} Las vistas de \emph{composición de
-    modalidades por año} y de \emph{resultado de la experiencia} se trasladaron a la
-    pestaña \emph{Explorador} y \textbf{responden a los filtros}: ambas se recalculan
-    en el cliente a partir de la selección activa usando las dimensiones del cubo a
-    nivel de \emph{estudiante}. La composición de modalidades por año se deriva
-    cruzando el año del primer evento (\texttt{anio\_mov}) con la modalidad principal
-    (\texttt{modalidad}) del estudiante, y el resultado de la experiencia emplea la
-    nueva dimensión categórica \emph{resultado} ---el resultado académico del primer
-    evento de movilidad de cada estudiante. En ambos casos el subtítulo aclara que la
-    unidad es el \emph{estudiante} (modalidad principal y año/resultado de su primer
-    evento), no el evento, de modo que no se reconstruyen ni exponen microdatos a
-    nivel de evento. Las vistas que sí dependen de datos a nivel de evento
-    ---\emph{estacionalidad} y \emph{modalidad por facultad}--- permanecen como
-    \emph{histórico global} en la pestaña \emph{Insights} y lo señalan en su
-    subtítulo.
-    \item \textbf{Ausencia de datos de destino del convenio.} Las fuentes
-    disponibles no incluyen el \emph{destino} de la movilidad (país o institución de
-    acogida), por lo que el tablero no ofrece una vista geográfica de destino; el
-    origen geográfico del estudiante existe pero no se expone como vista por decisión
-    de alcance. Capturar el destino del convenio sería un siguiente paso valioso para
-    enriquecer el análisis, y así se indica en una nota visible del Explorador.
-    \item \textbf{Accesibilidad transversal.} Los controles de rango llevan
-    \texttt{aria-label} descriptivos (``Año desde'' / ``Año hasta'' y los extremos de
-    cada \emph{slider} numérico); las acciones de filtro son botones enfocables y
-    operables por teclado con foco visible (\texttt{:focus-visible}); la paleta se
-    mantiene en azul (\texttt{\#1d4ed8}) y gris (\texttt{\#64748b}) buscando
-    contraste suficiente; cada opción conserva etiquetas claras en español y
-    \emph{tooltips} informativos con el detalle numérico al pasar el cursor.
-    \item \textbf{División en pestañas ``Explorador'' e ``Insights''.} El contenido
-    del tablero se separó en dos pestañas para distinguir lo \emph{interactivo y
-    filtrable} de lo \emph{global y narrativo}. La pestaña \emph{Explorador} reúne
-    todo lo que responde a la selección del usuario: los KPI, la serie temporal, los
-    perfiles de participantes frente a no participantes, las distribuciones
-    numéricas, los \emph{rankings} por categoría, las vistas de \emph{oportunidad} y
-    \emph{equidad} (matriz de oportunidad por facultad y mapa de calor
-    facultad~$\times$~estrato) y, tras la última iteración, la \emph{composición de
-    modalidades por año} y el \emph{resultado de la experiencia}, que ahora se
-    recalculan con la selección. La pestaña \emph{Insights} agrupa las vistas de
-    histórico global ---modalidad por facultad y estacionalidad--- que dependen de
-    datos a nivel de evento y no de los filtros, junto con las vistas analíticas de
-    perfilamiento (comparación de grupos, $d$ de Cohen, regresión logística y
-    \emph{clustering}).
-    La motivación es triple: separar lo interactivo de lo global, evitar que el
-    usuario espere que las vistas globales reaccionen a los filtros (una fuente de
-    confusión en la versión anterior, donde se señalaba con una coletilla en cada
-    subtítulo) y disponer de un espacio dedicado a presentar los hallazgos
-    principales del proyecto. Como el estado de los filtros se conserva en el
-    componente raíz, alternar de pestaña no pierde la selección; además, en
-    \emph{Insights} el panel de filtros muestra una nota discreta aclarando que los
-    filtros solo aplican al \emph{Explorador}. El patrón de pestañas se implementó de
-    forma accesible: un contenedor \texttt{role=tablist}, cada pestaña como
-    \texttt{<button role=tab>} con \texttt{aria-selected} y \texttt{aria-controls}
-    apuntando a su panel, y cada panel con \texttt{role=tabpanel} y
-    \texttt{aria-labelledby} apuntando a su pestaña. La pestaña activa se distingue
-    visualmente con borde inferior y color azul (\texttt{\#1d4ed8}); la navegación por
-    teclado permite enfocar y activar con \texttt{Tab} y \texttt{Enter}/\texttt{Espacio}
-    y desplazarse entre pestañas con las flechas izquierda/derecha.
-\end{itemize}
+\newpage
+\subsection{Perfiles entre quienes participan}\label{perfiles}
+¿Hasta qué punto la media de los participantes representa a quienes hacen movilidad? Para responder se examinaron los 5.815 participantes de pregrado con información completa en las cinco variables de agrupamiento. Se excluyeron seis por datos faltantes.
 
-\subsection{Reproducibilidad del dashboard}
-El tablero se regenera de forma reproducible: \texttt{python -m src.export\_dashboard}
-reconstruye el cubo a partir del dataset analítico, y \texttt{npm run build} dentro
-de \texttt{dashboard/} produce la versión estática desplegable. Como validación, se
-verificó que los indicadores calculados en el navegador coinciden con los del
-pipeline: $233\,987$ estudiantes y tasa global $3{,}43\%$; al filtrar pregrado,
-$140\,422$ estudiantes y $4{,}15\%$; pregrado con estrato~6, $9{,}48\%$. También se
-comprobaron los \emph{sliders}: al restringir el PGA a $\geq 4{,}5$ la tasa de
-participación sube a $7{,}3\%$, y el cruce de pregrado con ICFES $\geq 400$ da
-$5{,}3\%$, ambos coherentes con las asociaciones del análisis exploratorio.
+La solución de dos grupos obtuvo la silueta media estimada más alta (0,283), seguida de las de tres (0,259) y cuatro (0,237). A partir de siete aparecieron grupos con menos del 3\por{} de los participantes. La silueta compara la proximidad de cada observación a su grupo con la proximidad al grupo vecino. El valor obtenido indica una separación limitada. Los promedios de la tabla~\ref{grupos} resumen perfiles que pueden solaparse.
 
-% ======================================================================
-\section{Trazabilidad de decisiones metodológicas}
-\label{sec:trazabilidad}
-% ======================================================================
-La Tabla~\ref{tab:decisiones} consolida las decisiones relevantes de la fase, su
-justificación y su ubicación en el repositorio.
-
-\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{>{\raggedright\arraybackslash}p{4.3cm}
-                  >{\raggedright\arraybackslash}p{7.3cm}
-                  >{\raggedright\arraybackslash}p{2.8cm}}
-\caption{Trazabilidad de decisiones metodológicas (semanas 4--9).}
-\label{tab:decisiones}\\
+\begin{minipage}{\linewidth}
+\captionof{table}{Perfiles académicos de los participantes de pregrado según $k$-medias.}\label{grupos}
+\small
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
 \toprule
-\textbf{Decisión} & \textbf{Justificación} & \textbf{Dónde} \\
+\clave{Característica} & \clave{Grupo 1} & \clave{Grupo 2}\\
 \midrule
-\endfirsthead
-\toprule
-\textbf{Decisión} & \textbf{Justificación} & \textbf{Dónde} \\
+Participantes & 3.761 (64,7\por) & 2.054 (35,3\por)\\
 \midrule
-\endhead
-Unidad de análisis = estudiante &
-\texttt{informacion\_actual} tiene 1 fila/estudiante; permite integrar el resto por
-agregación. & nb 01, \texttt{build\_dataset} \\
-Corrección automática de dos esquemas de \emph{mojibake} &
-Evita contar como distintas categorías idénticas mal codificadas; recupera el
-texto en español. & \texttt{utils.fix\_mojibake}, nb 02 \\
-Señal de internacionalización por nombre + código de curso &
-No hay tabla explícita de movilidad; una misma experiencia aparece bajo varios
-códigos. & \texttt{internationalization.py}, nb 03 \\
-Exclusión de ``intercambio nacional'' del foco &
-No corresponde a internacionalización. & \texttt{internationalization.py} \\
-Deduplicación ICFES (mayor puntaje) / CAPP y exámenes (más reciente) &
-Fuentes con varias filas por estudiante; se requiere un valor por estudiante. &
-\texttt{build\_dataset}, nb 02 \\
-Foco en pregrado &
-Mayor volumen de participantes y tasa más alta; mejor cobertura de la señal. &
-nb 03--05 \\
-Descarte de \texttt{NIVEL\_INGLES} &
-Cobertura $<13\%$ en pregrado. & nb 03, \S\ref{sec:faltantes} \\
-Reorientación a producto descriptivo &
-Mayor valor accionable y menor riesgo de interpretación/uso indebido que un modelo
-predictivo. & \S\ref{sec:reorientacion} \\
-Dashboard sin servidor sobre cubo agregado &
-Mantiene la app ligera, permite filtrar por cualquier combinación en el cliente y
-no expone microdatos (minimización). & \texttt{export\_dashboard.py}, \S\ref{sec:dashboard} \\
-Discretización fina de variables numéricas (rejilla, no rangos fijos) &
-Habilita \emph{sliders} de rango con entrada manual manteniendo el cubo acotado y
-el cross-filtering exacto. & \texttt{export\_dashboard.py}, \texttt{RangeSlider} \\
-Conteo de participantes (no total) junto a cada filtro &
-El usuario quiere ver dónde se concentra la internacionalización, no el tamaño de
-cada grupo. & \texttt{FilterGroup}, \texttt{App.jsx} \\
-Etiquetas de valor y de ``Total'' siempre visibles en las barras &
-Legibilidad sin depender del \emph{hover}. & \texttt{BarRanking} \\
-Estrato/género solo para equidad &
-Principio de minimización de datos (Ley 1581 de 2012). & nb 04--05 \\
+Percentil medio de PGA dentro del programa & 81,5 & 42,4\\
+Último PGA medio & 4,29 & 3,86\\
+Avance medio en semestres equivalentes & 8,9 & 8,9\\
+Proporción media de créditos aprobados & 96,6\por & 90,0\por\\
+Edad media en la ficha, años & 30,6 & 31,3\\
+\midrule
+Saber 11 global, media (casos con dato) & 372,03 (1.841) & 360,91 (876)\\
+Saber 11 inglés, media (casos con dato) & 85,19 (1.810) & 83,42 (865)\\
 \bottomrule
-\end{longtable}
+\end{tabularx}
+\nota{Las cinco filas centrales corresponden a los rasgos usados para formar los grupos. Los puntajes de Saber 11 se utilizaron únicamente para describirlos. Cálculos del cuaderno 08.}
+\end{minipage}
 
-% ======================================================================
-\section{Consideraciones de privacidad}
-% ======================================================================
-Los datos son anonimizados (identificadores pseudonimizados) y \textbf{no se
-versionan} en el repositorio (excluidos mediante \texttt{.gitignore}). Se aplica
-el principio de minimización: las variables sensibles (estrato, género) se usan
-únicamente para análisis agregado de equidad y no como insumo obligatorio del
-modelo, en coherencia con la Ley 1581 de 2012 y su reglamentación
-\cite{ley1581,decreto1377}. Las visualizaciones del dashboard priorizarán
-información agregada y evitarán desgloses que permitan identificar estudiantes a
-partir de grupos muy pequeños.
+La diferencia más clara fue la posición relativa en el programa, con 39,1 puntos de percentil entre grupos. Ingeniería y Administración lideraron en ambos grupos. Arquitectura y Diseño representó el 17,1\por{} del primero y el 9,9\por{} del segundo. El avance medio redondeado fue idéntico en ambos grupos. El segundo grupo reunió a más de un tercio de los casos y su posición media quedó por debajo de la mediana de sus programas. Una estrategia de difusión limitada a los percentiles superiores dejaría por fuera parte de los perfiles observados.
 
-% ======================================================================
-\section{Limitaciones}
-% ======================================================================
-\begin{itemize}[leftmargin=*]
-    \item La señal de internacionalización es un \emph{proxy} basado en cursos de
-    movilidad registrados en la historia académica. Experiencias no inscritas como
-    asignaturas podrían no quedar capturadas; su validación con la Oficina es un
-    paso pendiente.
-    \item Varias variables tienen faltantes altos en pregrado, lo que limita el
-    análisis de ciertos cruces; en el dashboard, estos casos se agrupan en una
-    categoría ``Sin dato'' explícita.
-    \item El snapshot \texttt{informacion\_actual} mezcla cohortes de épocas muy
-    distintas; las tasas globales deben leerse teniendo en cuenta esta
-    heterogeneidad.
-    \item Las asociaciones observadas no implican causalidad.
-\end{itemize}
+\subsection{Avance previo a la primera movilidad}\label{momento}
+El análisis longitudinal de la presentación del proyecto \cite{presentacion} vinculó a 5.804 de los 5.821 participantes con el avance del periodo anterior a su primer registro. El avance reportado fue de 6,32 semestres equivalentes antes del primer registro, con el 50\por{} central entre 5,63 y 7,15. En la última observación de esas mismas personas, el avance fue de 8,75 semestres. Usar este último dato para programar la orientación situaría la movilidad más de dos semestres después del momento observado.
 
-% ======================================================================
-\section{Trabajo pendiente (semanas 10--17)}
-% ======================================================================
-Con la reorientación a un producto descriptivo
-(Sección~\ref{sec:reorientacion}), el trabajo restante se concentra en el tablero:
+Entre 2015 y 2019 ($n=1.298$), el 19,3\por{} inició con menos de cinco semestres de avance. En 2022--2023 ($n=743$), esa proporción bajó al 12,1\por{} y la mediana pasó de 6,00 a 6,25. La fracción con siete o más semestres aumentó del 24,2\por{} al 28,3\por. Las ventanas comparadas difieren en duración y mezcla de modalidades. El contraste describe ambas ventanas sin suponer un retraso continuo en cada cohorte.
 
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Enriquecimiento del tablero:} nuevas vistas (p.\,ej. mapa de
-    calor facultad~$\times$~año), más dimensiones de filtrado y exportación de las
-    vistas filtradas a CSV.
-    \item \textbf{Validación con usuarios:} evaluación de usabilidad con
-    representantes de la Oficina de Internacionalización, siguiendo principios de
-    visualización orientada a tareas \cite{shneiderman1996,munzner2014}, y ajustes
-    a partir de la retroalimentación.
-    \item \textbf{Despliegue y documentación:} publicación del sitio estático,
-    manual de uso y procedimiento de actualización de datos.
-    \item \textbf{Validación de la señal:} contrastar la señal de movilidad
-    derivada con los registros administrativos de la Oficina.
-    \item \textbf{Preparación del poster} (semana 17).
-\end{itemize}
+\newpage
+\subsection{Modalidades y evolución temporal}\label{modalidades}
+El historial de materias reunió 9.526 registros de movilidad en todos los niveles. El intercambio internacional representó el 81,10\por{} de esos cursos. La composición varió entre unidades. En Arquitectura y Diseño, 970 de 972 registros correspondieron a intercambio internacional. En Ingeniería, la doble titulación aportó 477 de 2.398 (19,9\por). En Administración, los viajes y las semanas internacionales sumaron 929 de 3.019 (30,8\por).
 
-% ======================================================================
-\section{Conclusiones}
-% ======================================================================
-El trabajo hasta la semana 9 deja un dataset analítico documentado y reproducible,
-una señal de internacionalización definida y justificada, un informe de calidad de
-datos y un análisis exploratorio que responde las preguntas PA1--PA6. Los
-hallazgos son coherentes y defendibles: una tendencia temporal sensible a la
-pandemia, fuerte heterogeneidad por facultad y programa, un gradiente
-socioeconómico y asociaciones consistentes con el desempeño académico. Sobre esta
-base, el proyecto se reorientó hacia un producto descriptivo y se construyó un
-\textbf{dashboard web interactivo} que permite a la Oficina explorar la
-participación por múltiples dimensiones de forma autónoma. Todo el trabajo es
-reproducible y su trazabilidad queda consolidada en este informe.
+\begin{minipage}{\linewidth}
+\captionof{table}{Registros de cursos por modalidad en todos los niveles. Las dos últimas columnas comparan años completos antes y después de la caída de 2020.}\label{modalidadtab}
+\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+\clave{Modalidad} & \clave{Total histórico} & \clave{Proporción} & \clave{2019} & \clave{2023}\\
+\midrule
+Intercambio internacional & 7.726 & 81,10\por & 378 & 435\\
+Doble titulación & 817 & 8,58\por & 21 & 90\\
+Viaje internacional de estudio & 559 & 5,87\por & 24 & 0\\
+Semana internacional & 396 & 4,16\por & 24 & 60\\
+Intercambio virtual & 28 & 0,29\por & 0 & 0\\
+\midrule
+\clave{Total} & \textbf{9.526} & \textbf{100,00\por} & \textbf{447} & \textbf{585}\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
 
-% ======================================================================
-\begin{thebibliography}{99}
+En 2020 se registraron 257 cursos, un descenso del 42,5\por{} frente a 2019. El promedio anual de 2022--2023 fue de 543,5, un 31,3\por{} superior al promedio de 2015--2019 (414). La doble titulación aportó 69 de los 138 registros adicionales entre 2019 y 2023. El aumento de intercambios y semanas internacionales compensó también la reducción de los viajes clasificados como tales.
 
-\bibitem{wirth2000}
-R. Wirth and J. Hipp, ``CRISP-DM: Towards a Standard Process Model for Data
-Mining,'' in \textit{Proc. 4th Int. Conf. Practical Applications of Knowledge
-Discovery and Data Mining}, 2000.
+\grafico{evolucion_movilidad}{Evolución de los registros y de los inicios. El panel A incluye todos los cursos desde 2010 y un cierre parcial de 2026. El panel B emplea estudiantes únicos de pregrado por año activo en la ventana comparable. Elaboración propia con las series del tablero.}{temporal}
 
-\bibitem{chapman2000}
-P. Chapman et al., \textit{CRISP-DM 1.0: Step-by-step Data Mining Guide}. SPSS,
-2000.
+En el historial, 9.054 de los 9.526 cursos figuraban como aprobados (95,05\por). Otros 267 constaban como no terminados y 92 como reprobados. El resto correspondía a retiros, pendientes, incompletos o falta de información. La aprobación describe un resultado académico por curso. La satisfacción, el aprendizaje intercultural y la culminación de una estancia completa requieren instrumentos distintos.
 
-\bibitem{little2019}
-R. J. A. Little and D. B. Rubin, \textit{Statistical Analysis with Missing Data},
-3rd ed. Wiley, 2019.
+\newpage
+\subsection{Inicios entre estudiantes activos y composición anual}\label{inicios}
+El volumen de cursos y la tasa de inicio alcanzaron sus mínimos en años distintos dentro de la ventana 2012--2023 (figura~\ref{temporal}). En pregrado, 300 de 13.498 activos iniciaron en 2019 (2,22\por). En 2020 lo hicieron 158 de 13.552 (1,17\por) y en 2021, 145 de 13.839 (1,05\por). La tasa subió al 2,42\por{} en 2022 y al 2,58\por{} en 2023. La diferencia entre 2019 y 2023 fue de 0,36 puntos porcentuales.
 
-\bibitem{shneiderman1996}
-B. Shneiderman, ``The eyes have it: A task by data type taxonomy for information
-visualizations,'' in \textit{Proc. IEEE Symp. Visual Languages}, 1996,
-pp. 336--343.
+\begin{minipage}{\linewidth}
+\captionof{table}{Primeros registros entre activos de pregrado por facultad. Comparación de cuatro unidades incluidas en la presentación del proyecto.}\label{iniciosfac}
+\small
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\clave{2019}} & \multicolumn{2}{c}{\clave{2023}} & \clave{Cambio}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\clave{Unidad} & \clave{Inicios/activos} & \clave{Tasa} & \clave{Inicios/activos} & \clave{Tasa} & \clave{(pp)}\\
+\midrule
+Administración & 74/1.433 & 5,16\por & 139/1.812 & 7,67\por & $+2{,}51$\\
+Arquitectura y Diseño & 28/1.680 & 1,67\por & 57/1.972 & 2,89\por & $+1{,}22$\\
+Ingeniería & 83/4.498 & 1,85\por & 98/4.527 & 2,16\por & $+0{,}32$\\
+Ciencias Sociales & 37/1.310 & 2,82\por & 29/1.303 & 2,23\por & $-0{,}60$\\
+\midrule
+\clave{Todo pregrado} & 300/13.498 & 2,22\por & 394/15.259 & 2,58\por & $+0{,}36$\\
+\bottomrule
+\end{tabularx}
+\nota{El cambio se expresa en puntos porcentuales (pp) y se calculó antes del redondeo. El total comprende todas las unidades. Se aplicaron los filtros de año, nivel y facultad del Explorador.}
+\end{minipage}
 
-\bibitem{munzner2014}
-T. Munzner, \textit{Visualization Analysis and Design}. CRC Press, 2014.
+Administración registró 65 inicios adicionales y Ciencias Sociales, ocho menos. En Ingeniería la población activa se mantuvo próxima a 4.500 estudiantes y los inicios aumentaron en 15. La recuperación agregada encubre así trayectorias distintas que conviene examinar con cada coordinación.
 
-\bibitem{ley1581}
-Congreso de Colombia, ``Ley Estatutaria 1581 de 2012,'' Diario Oficial No. 48.587,
-2012.
+\clave{¿Cambió la representación por estrato?} Para responder se consideran ahora todos los niveles y solo los primeros registros con estrato conocido. Hubo 366 de estos casos en 2019, de un total de 397 inicios, y 439 en 2023, de 487. La tabla~\ref{composicion} separa la variación en personas de la variación en su peso relativo.
 
-\bibitem{decreto1377}
-Ministerio de Comercio, Industria y Turismo, ``Decreto 1377 de 2013,'' Diario
-Oficial No. 48.834, 2013.
+\begin{minipage}{\linewidth}
+\captionof{table}{Composición de los primeros registros con estrato conocido, todos los niveles.}\label{composicion}
+\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+\clave{Estratos} & \clave{Inicios 2019} & \clave{Peso en 2019} & \clave{Inicios 2023} & \clave{Peso en 2023}\\
+\midrule
+1 a 3 & 44 & 12,0\por & 44 & 10,0\por\\
+4 & 58 & 15,8\por & 94 & 21,4\por\\
+5 y 6 & 264 & 72,1\por & 301 & 68,6\por\\
+\bottomrule
+\end{tabularx}
+\nota{Los porcentajes se obtienen de los conteos sin redondear. La suma puede diferir de 100\por{} por redondeo.}
+\end{minipage}
 
+Los estratos 1 a 3 tuvieron 44 inicios en ambos años. Su peso disminuyó porque el conjunto creció. Los estratos 5 y 6 también perdieron peso relativo, aunque sumaron 37 inicios adicionales. En el estrato 6, la tasa entre activos incluso aumentó del 3,78\por{} (160 de 4.231) al 4,37\por{} (198 de 4.533). Una caída en la composición puede coexistir con un aumento en la tasa de inicio.
+
+\newpage
+\section{Discusión}\label{discusion}
+\subsection{Implicaciones para la Oficina de Internacionalización}
+El caso de Ingeniería muestra por qué una campaña puede beneficiarse de comparar programas dentro de una misma facultad. De sus 48.991 estudiantes históricos, 47.462 carecen de registro de movilidad. Este número incluye trayectorias cerradas y personas que pudieron no ser elegibles. Su utilidad es señalar dónde profundizar el diagnóstico. Para definir el tamaño de una convocatoria se requiere la matrícula vigente y la elegibilidad de cada estudiante.
+
+La comparación entre Industrial, Sistemas y Civil ofrece una pregunta concreta para las coordinaciones. ¿En qué momento conocen los estudiantes las alternativas de movilidad y cómo encajan los cursos del exterior en sus planes de estudio? Contrastar calendarios, posibilidades de homologación y requisitos de idioma permitiría investigar por qué programas de una misma facultad presentan tasas distintas. El avance previo observado justifica ofrecer información antes del quinto semestre y comprobar si llega a tiempo para preparar una postulación.
+
+La asociación con el estrato y las diferencias de inglés motivan preguntas sobre costos, financiación y preparación lingüística. Los datos no revelan cuál de estos factores interviene en una decisión. La evidencia internacional sobre selectividad social \cite{netz} respalda explorar la distribución de oportunidades, pero trasladar sus mecanismos al caso local requiere escuchar tanto a quienes postularon como a quienes descartaron hacerlo.
+
+\subsection{Límites de la evidencia y protección de datos}
+\clave{Cobertura de la señal.} Una experiencia sin asignatura reconocible queda fuera. Un curso retirado puede contar sin que la persona haya viajado. Además, el clasificador busca la cadena \texttt{NACIONAL} dentro del nombre al distinguir intercambios. Esta secuencia también aparece en \texttt{INTERNACIONAL}. En una prueba con el nombre «intercambio internacional», la función devolvió «intercambio nacional». Se desconoce cuántos registros contienen esa variante. Los resultados corresponden a la regla aplicada al corte estudiado.
+
+\clave{Orden temporal y datos faltantes.} El PGA estaba disponible para 5.820 de 5.821 participantes y para el 51,6\por{} del grupo sin registro. La cobertura del percentil fue del 99,9\por{} y el 42,7\por{}, respectivamente. Las comparaciones pueden reflejar diferencias de permanencia y disponibilidad de información. Además, el PGA, los créditos y el avance finales pueden incorporar periodos posteriores a la movilidad. Utilizarlos para seleccionar candidatos introduciría información que aún no se conocía al postular.
+
+\clave{Trazabilidad.} El cruce del periodo previo procede del análisis complementario de la presentación \cite{presentacion}. El cubo conserva el avance más reciente y no permite reconstruir por sí solo ese cruce. En las tasas de 2012 a 2023 se identificaron tres participantes sin registro de rendimiento en el año de inicio. Esos casos no aportan al numerador anual.
+
+\clave{Confidencialidad.} La aplicación omite identificadores directos. Sin embargo, 105.131 de las 131.078 combinaciones de atributos del cubo corresponden a una sola persona. Una combinación poco frecuente puede permitir inferencias al vincularla con otra fuente. Antes de ampliar el acceso se requiere revisar permisos, reducir el detalle de los filtros y aplicar reglas de supresión que también impidan reconstruir celdas pequeñas por diferencia.
+
+\newpage
+\section{Conclusiones}\label{conclusiones}
+La movilidad internacional registrada en Uniandes alcanzó al 4,15\por{} del pregrado histórico. Quienes participaron tenían, en promedio, una posición académica más alta dentro de su programa. Sin embargo, la diversidad de perfiles y las diferencias de representación entre estratos muestran que una descripción basada solo en el promedio académico deja fuera una parte importante del fenómeno.
+
+\clave{OE1. Identificación de la participación.} De las 8.067 personas identificadas en 9.526 registros de curso, 8.036 se vincularon a la base institucional. En pregrado se identificaron 5.821 participantes únicos. La regla por nombre y código ofrece un criterio auditable para reconstruir la participación observada. La inclusión de cursos retirados y la posible omisión de experiencias sin asignatura delimitan lo que mide el indicador.
+
+\clave{OE2. Distribución y evolución.} Ingeniería reunió más participantes y Administración presentó la mayor tasa histórica. En Ingeniería, Industrial aportó casi la mitad de los participantes. El intercambio predominó en el conjunto de cursos, aunque la doble titulación explicó la mitad del aumento entre 2019 y 2023. La tasa de inicio de pregrado superó en 2023 el nivel de 2019, con una evolución desigual entre facultades. El avance de alrededor de seis semestres antes del primer registro sitúa la necesidad de orientación en etapas anteriores de la carrera.
+
+\clave{OE3. Asociaciones y perfiles.} El estrato mostró una asociación mayor con la participación que el género. Entre estudiantes con información disponible, el avance, los créditos y la posición relativa en el programa distinguieron a los participantes. El análisis interno identificó un grupo de 2.054 participantes con un percentil medio de 42,4, junto a otro de 3.761 con una media de 81,5. La coexistencia de ambos perfiles desaconseja restringir la difusión a estudiantes de alto rendimiento. Las asociaciones observadas no establecen requisitos de acceso ni efectos de la movilidad.
+
+\clave{OE4. Herramienta de consulta.} El tablero permitió reproducir las comparaciones entre programas y distinguir tasas de inicio de cambios en la composición. Las 350 celdas anuales contrastadas fueron consistentes con los cálculos del Explorador. El caso de los estratos 1 a 3, con 44 inicios tanto en 2019 como en 2023, ilustra el valor de consultar simultáneamente recuentos y porcentajes antes de proponer una intervención.
+
+\section{Trabajo futuro}\label{futuro}
+\clave{Validar la identificación con la Oficina.} La primera prioridad es contrastar una muestra de cursos incluidos y excluidos con el registro administrativo de experiencias, por periodo y modalidad. Se deben revisar las denominaciones nacionales e internacionales, las homologaciones y los retiros. El cruce permitiría calcular precisión y sensibilidad, estimar el subregistro y volver a generar los indicadores con una definición acordada.
+
+\clave{Reconstruir el proceso de acceso.} Vincular matrícula y elegibilidad por periodo con postulaciones, aceptaciones, desistimientos, apoyos y costos permitiría localizar la etapa en que se amplían las brechas. Incorporar destino, institución, convenio y fechas facilitaría distinguir experiencias sucesivas y medir su duración. Las comparaciones académicas deberían fijar un periodo previo común para participantes y estudiantes elegibles con igual avance.
+
+\newpage
+\clave{Evaluar un piloto de orientación temprana.} Se propone acordar con Ingeniería una cohorte elegible en Sistemas y Civil y ofrecer información antes del quinto semestre sobre plazos, homologaciones, idioma y financiación. Una encuesta voluntaria, complementada con entrevistas breves, permitiría contrastar las barreras declaradas con los patrones observados. El seguimiento debería registrar cuántos estudiantes recibieron orientación, postularon y comenzaron la movilidad, siempre con el denominador de elegibles de la misma cohorte. Una implementación escalonada entre grupos comparables permitiría evaluar la iniciativa.
+
+\clave{Evaluar el uso del tablero.} Se propone pedir a analistas y coordinadores que reproduzcan las consultas de la tabla~\ref{consultas} y expliquen sus denominadores. Conviene registrar la proporción de tareas completadas, los errores de interpretación y el tiempo de consulta. La revisión de privacidad debe preceder a cualquier ampliación de acceso.
+
+\section*{Disponibilidad de materiales}
+\addcontentsline{toc}{section}{Disponibilidad de materiales}
+El \href{https://github.com/danteboe/PROY-GRADO/tree/revision-del-repo}{repositorio del proyecto} reúne los ocho cuadernos de análisis, el código de integración, las tablas agregadas, el tablero y las fuentes de este artículo. El archivo de consulta permite regenerar las figuras y comprobar los indicadores publicados. La reconstrucción desde los archivos institucionales y el cruce de avance previo requieren acceso autorizado a las fuentes originales, excluidas del repositorio.
+
+\begingroup
+\small
+\setlength{\parskip}{2pt}
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{uniandes}
+Universidad de los Andes. \href{https://www.uniandes.edu.co/internacionalizacion/es/estudiantes-salientes}{\emph{Estudiantes salientes. Oportunidades de movilidad}}. Internacionalización. Consulta del 7 de diciembre de 2026.
+
+\bibitem{netz}
+Netz, N. y Finger, C. (2016). New horizontal inequalities in German higher education? Social selectivity of studying abroad between 1991 and 2012. \emph{Sociology of Education}, 89(2), 79--98. \doi{10.1177/0038040715627196}.
+
+\bibitem{dane}
+Departamento Administrativo Nacional de Estadística (DANE). \href{https://www.dane.gov.co/index.php/servicios-al-ciudadano/servicios-informacion/estratificacion-socioeconomica}{\emph{Estratificación socioeconómica para servicios públicos domiciliarios}}. Consulta del 7 de diciembre de 2026.
+
+\bibitem{little}
+Little, R. J. A. y Rubin, D. B. (2019). \emph{Statistical Analysis with Missing Data} (3.ª ed.). Wiley.
+
+\bibitem{crisp}
+Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C. y Wirth, R. (2000). \emph{CRISP-DM 1.0. Step-by-step Data Mining Guide}. SPSS.
+
+\bibitem{cohen}
+Cohen, J. (1988). \emph{Statistical Power Analysis for the Behavioral Sciences} (2.ª ed.). Lawrence Erlbaum Associates.
+
+\bibitem{bh}
+Benjamini, Y. y Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \emph{Journal of the Royal Statistical Society, Series B}, 57(1), 289--300. \doi{10.1111/j.2517-6161.1995.tb02031.x}.
+
+\bibitem{sil}
+Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. \emph{Journal of Computational and Applied Mathematics}, 20, 53--65. \mbox{\doi{10.1016/0377-0427(87)90125-7}}.
+
+\bibitem{shneiderman}
+Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. \emph{Proceedings of the IEEE Symposium on Visual Languages}, 336--343. \doi{10.1109/VL.1996.545307}.
+
+\bibitem{presentacion}
+Torres Albarracín, J. D. (2026). \emph{¿Quién participa en la movilidad internacional? Exploración de datos de internacionalización de la Universidad de los Andes}. Presentación del proyecto de grado, noviembre, diapositivas 18--19. Universidad de los Andes.
 \end{thebibliography}
-
+\endgroup
 \end{document}
