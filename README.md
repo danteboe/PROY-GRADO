@@ -5,10 +5,27 @@ Autor: Juan David Torres Albarracín.
 
 Este repositorio contiene el desarrollo de una herramienta de analítica de datos
 para la Oficina de Internacionalización, siguiendo la metodología **CRISP-DM**
-combinada con prácticas iterativas de desarrollo de software. El estado actual
-del repositorio corresponde al **avance hasta la semana 9** del cronograma
-(comprensión del problema, comprensión y preparación de datos, y análisis
-exploratorio).
+combinada con prácticas iterativas de desarrollo de software. El artículo estudia
+la movilidad internacional registrada entre 1998 y el primer semestre de 2026,
+con énfasis en pregrado. El corte del tablero es del 11 de noviembre de 2026.
+
+## Trabajo de grado
+
+- [Artículo en PDF](latex/informe_proyecto.pdf) y [fuente LaTeX](latex/informe_proyecto.tex)
+- [Presentación de resultados](presentation/Internacionalizacion_FINAL.pptx.pdf)
+
+Para compilar desde la raíz del repositorio, ejecutar
+`tectonic latex/informe_proyecto.tex`. Las figuras vectoriales están incluidas.
+La compilación no requiere los archivos institucionales. Tectonic puede necesitar
+conexión la primera vez para descargar los paquetes de LaTeX.
+
+Para comprobar los resultados del artículo con el cubo versionado, ejecutar
+`node latex/verificar_resultados.mjs` con Node.js 18 o posterior. Esta prueba
+usa las funciones del Explorador y contrasta las 350 celdas de tasas anuales
+con el bloque histórico. Para regenerar los cuatro gráficos, ejecutar
+`python latex/figuras_articulo.py` con ReportLab instalado. El avance previo
+a la primera movilidad procede de las diapositivas 18 y 19 y no se puede
+reconstruir con el cubo agregado.
 
 ## Estructura del repositorio
 
@@ -26,7 +43,10 @@ PROY-GRADO/
 │   ├── 02_calidad_datos.ipynb             # Semana 6
 │   ├── 03_preparacion_dataset.ipynb       # Semanas 7-8
 │   ├── 04_eda_univariado_bivariado.ipynb  # Semana 8
-│   └── 05_eda_internacionalizacion.ipynb  # Semana 9
+│   ├── 05_eda_internacionalizacion.ipynb  # Semana 9
+│   ├── 06_comparativo_inferencial.ipynb   # Diferencias entre grupos
+│   ├── 07_historico_evolucion.ipynb       # Composición y tasas de inicio
+│   └── 08_clustering_participantes.ipynb  # Perfiles de participantes
 ├── reports/
 │   ├── figures/           # Figuras generadas (PNG) usadas en los notebooks y el informe
 │   └── tables/            # Tablas intermedias (CSV)
@@ -34,15 +54,17 @@ PROY-GRADO/
 ├── dashboard/             # Dashboard web interactivo (React + Vite + Recharts)
 │   ├── public/data.json   # Cubo agregado generado por src/export_dashboard.py
 │   └── src/               # Código de la aplicación (componentes, lógica de filtros)
-├── latex/                 # Informe técnico principal (LaTeX)
+├── latex/                 # Artículo, PDF, figuras y verificación de resultados
+├── presentation/          # Presentación de resultados
 └── requirements.txt
 ```
 
 ## Dashboard interactivo
 
 El producto principal es un dashboard descriptivo y exploratorio que permite
-filtrar la participación en internacionalización por once dimensiones y
-visualizarla con gráficos interactivos (hover, tooltips, cross-filtering).
+filtrar la participación por diez dimensiones categóricas y siete numéricas.
+El Explorador responde a la selección. La pestaña Insights conserva los
+universos originales de los análisis comparativos, temporales y de perfiles.
 
 ```bash
 # 1. Generar el cubo de datos agregado (desde el dataset analítico)
@@ -58,9 +80,8 @@ npm run build        # genera dashboard/dist/
 ```
 
 El dashboard es **sin servidor**: todo el filtrado y la agregación ocurren en el
-navegador sobre un cubo pre-agregado (no se exponen registros individuales, por
-privacidad). El diseño y las decisiones se documentan en el informe LaTeX
-(sección "Diseño e implementación del dashboard").
+navegador sobre un cubo de conteos. Las secciones 3 a 5 del artículo describen
+el diseño, la implementación y la validación.
 
 ## Reproducibilidad
 
@@ -81,7 +102,7 @@ privacidad). El diseño y las decisiones se documentan en el informe LaTeX
    Esto genera `data_processed/dataset_analitico_estudiante.parquet` y
    artefactos intermedios.
 
-4. Ejecutar los notebooks en orden (01 → 05). Cada notebook es autocontenido:
+4. Ejecutar los notebooks en orden (01 → 08). Cada notebook es autocontenido:
    reconstruye o carga los artefactos que necesita a partir del pipeline.
 
 ## Trazabilidad de decisiones
@@ -94,6 +115,7 @@ que es el documento principal del proyecto.
 
 ## Privacidad
 
-Los datos son anonimizados (identificadores pseudonimizados) y **no se versionan**.
-El proyecto aplica el principio de minimización de datos conforme a la Ley 1581
-de 2012 y su reglamentación.
+Las fuentes institucionales y los archivos Parquet derivados **no se versionan**.
+El cubo del tablero omite identificadores directos, pero contiene combinaciones
+de atributos con una sola persona. Antes de ampliar el acceso se deben revisar
+los permisos y el tratamiento de celdas pequeñas (sección 7.2 del artículo).
