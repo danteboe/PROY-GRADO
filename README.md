@@ -6,7 +6,7 @@ Autor: Juan David Torres Albarracín.
 Este repositorio contiene el desarrollo de una herramienta de analítica de datos
 para la Oficina de Internacionalización, siguiendo la metodología **CRISP-DM**
 combinada con prácticas iterativas de desarrollo de software. El artículo estudia
-la movilidad internacional registrada entre 1998 y el primer semestre de 2026,
+la movilidad internacional registrada desde 1998 hasta el corte de 2026,
 con énfasis en pregrado. El corte del tablero es del 11 de noviembre de 2026.
 
 ## Trabajo de grado
@@ -14,10 +14,10 @@ con énfasis en pregrado. El corte del tablero es del 11 de noviembre de 2026.
 - [Artículo en PDF](latex/informe_proyecto.pdf) y [fuente LaTeX](latex/informe_proyecto.tex)
 - [Presentación de resultados](presentation/Internacionalizacion_FINAL.pptx.pdf)
 
-Para compilar desde la raíz del repositorio, ejecutar
-`tectonic latex/informe_proyecto.tex`. Las figuras vectoriales están incluidas.
-La compilación no requiere los archivos institucionales. Tectonic puede necesitar
-conexión la primera vez para descargar los paquetes de LaTeX.
+Para compilar el informe, entrar en `latex` y ejecutar dos veces
+`xelatex informe_proyecto.tex`. Se requiere Times New Roman. Las figuras
+vectoriales están incluidas y la compilación es independiente de los archivos
+institucionales.
 
 Para comprobar los resultados del artículo con el cubo versionado, ejecutar
 `node latex/verificar_resultados.mjs` con Node.js 18 o posterior. Esta prueba

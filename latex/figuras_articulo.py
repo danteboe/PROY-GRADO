@@ -4,9 +4,17 @@ from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor, linearlyInterpolatedColor
 
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+import os
+
+fonts = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts'
+for family, filename in [('TNR', 'times.ttf'), ('TNR-Bold', 'timesbd.ttf')]:
+    pdfmetrics.registerFont(TTFont(family, str(fonts / filename)))
+
 ROOT = Path(__file__).resolve().parent
 D = json.loads((ROOT.parent / 'dashboard/public/data.json').read_text(encoding='utf8'))
-BLUE, TEAL, INK, GREY, LINE = '#184B91', '#007169', '#172D44', '#4F6378', '#CFD9E2'
+BLUE, SLATE, INK, GREY, LINE = '#203F60', '#456584', '#191919', '#444444', '#CFD9E2'
 W = 520
 
 
@@ -18,7 +26,7 @@ def figure(name, height):
 
 
 def txt(x, y, s, size=10, color=INK, bold=False, align='left'):
-    c.setFont('Helvetica-Bold' if bold else 'Helvetica', size)
+    c.setFont('TNR-Bold' if bold else 'TNR', size)
     c.setFillColor(HexColor(color))
     {'left': c.drawString, 'right': c.drawRightString, 'mid': c.drawCentredString}[align](x, y, str(s))
 
@@ -63,7 +71,7 @@ for i, t in enumerate(top):
     txt(0, y, nombre(t['categoria']))
     txt(182, y, miles(t['n']), align='right')
     for x, v, col, label in [(202, t['n_part']*.072, BLUE, miles(t['n_part'])),
-                             (375, t['tasa_pct']*8.05, TEAL, decimal(t['tasa_pct']) + ' %')]:
+                             (375, t['tasa_pct']*8.05, SLATE, decimal(t['tasa_pct']) + ' %')]:
         rect(x, y-1, v, 9, col)
         txt(x+v+4, y, label, 9.5, col, True)
 line(0, 11, W, 11)
@@ -79,7 +87,7 @@ for i, t in enumerate(top[:8]):
     txt(0, y+1, nombre(t['categoria']))
     for j in range(6):
         v = hm[t['categoria'], str(j+1)]['tasa']
-        col = linearlyInterpolatedColor(HexColor('#EDF5F8'), HexColor('#114985'), 0, 16, min(16,v))
+        col = linearlyInterpolatedColor(HexColor('#EDF5F8'), HexColor('#203F60'), 0, 16, min(16,v))
         rect(131+65*j, y-4, 63, 19, col)
         txt(162+65*j, y+2, decimal(v), 10, '#FFFFFF' if v >= 9 else INK, True, 'mid')
 c.save()
@@ -113,7 +121,7 @@ serie = [sum(r['n'] for r in eventos if r['anio']==year) for year in range(2010,
 tasas = [r['tasa_pct'] for r in D['historico_tasas']['nivel'] if r['categoria']=='Pregrado']
 for off, title, datos, year, color, lim, marks in [
     (120, 'A    Registros de cursos de movilidad en todos los niveles', serie, 2010, BLUE, 650, [0,200,400,600]),
-    (0, 'B    Primeros registros por cada 100 estudiantes activos de pregrado', tasas, 2012, TEAL, 3, [0,1,2,3])]:
+    (0, 'B    Primeros registros de internacionalización por cada 100 estudiantes activos de pregrado', tasas, 2012, SLATE, 3, [0,1,2,3])]:
     txt(0, off+104, title, 11, INK, True)
     dx = 465/(len(datos)-1)
     for mark in marks:

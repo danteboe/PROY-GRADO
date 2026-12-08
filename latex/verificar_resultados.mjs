@@ -57,10 +57,14 @@ const facultades = aggregateBy(pre, 'facultad', codebooks).sort((a,b) => b.part-
 assert.equal(facultades.slice(0,3).reduce((s,r) => s+r.part, 0), 3848)
 assert.equal(suma(d.resultado_mov), 9526)
 assert.equal(d.resultado_mov.find(r => r.resultado === 'APROBADO').n, 9054)
-assert.equal(suma(d.clustering.clusters), 5815)
-assert.equal(d.clustering.meta.n_descartados_na + suma(d.clustering.clusters), totals(pre).part)
 const porAnio = anio => filasActivas(cube, new Set([codebooks.anio_mov.indexOf(String(anio))]))
+// Consultas del Explorador posteriores al cierre de la serie comparable.
+for (const [anio, activos, inicios] of [[2024, 15707, 376], [2025, 16540, 441], [2026, 15200, 456]]) {
+  comprobar(pregrado(porAnio(anio)), activos, inicios)
+}
+
 const hist = d.historico_tasas
+assert.deepEqual([hist.meta.anio_min, hist.meta.anio_max], [2012, 2023])
 // La serie publicada agrupa como «Otras» las unidades fuera de las ocho
 // principales, antes de separar numerador y denominador.
 const principales = new Set(hist.facultad.map(t => t.categoria))

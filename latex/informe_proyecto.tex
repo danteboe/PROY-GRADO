@@ -1,17 +1,16 @@
-% Compilación desde latex/: tectonic informe_proyecto.tex
-% También se puede compilar con pdfLaTeX (dos pasadas).
+% Compilación desde latex/: xelatex informe_proyecto.tex (dos pasadas, con Times New Roman instalada)
 \documentclass[11pt,letterpaper]{article}
-\usepackage{iftex}\ifPDFTeX\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}\fi
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 \usepackage[letterpaper,left=2.42cm,right=2.42cm,top=2.35cm,bottom=2.24cm,headheight=15pt,headsep=15pt]{geometry}
 \usepackage{amsmath,booktabs,tabularx,graphicx,xcolor,enumitem,caption,titlesec,fancyhdr}
 \usepackage{hyperref}
-\definecolor{tinta}{HTML}{162F49}
-\definecolor{azul}{HTML}{184B91}
-\definecolor{verde}{HTML}{006C65}
-\definecolor{gris}{HTML}{475D72}
+\urlstyle{same}
+\definecolor{tinta}{HTML}{191919}
+\definecolor{azul}{HTML}{203F60}
+\definecolor{verde}{HTML}{203F60}
+\definecolor{gris}{HTML}{444444}
 \hypersetup{colorlinks=true,linkcolor=azul,citecolor=azul,urlcolor=azul,
   pdftitle={¿Quién participa en la movilidad internacional? Evidencia de la Universidad de los Andes},
   pdfauthor={Juan David Torres Albarracín},pdfsubject={Trabajo de grado en Ingeniería de Sistemas y Computación},
@@ -23,17 +22,17 @@
 \setlist{leftmargin=*,topsep=3pt,itemsep=3pt,parsep=0pt}
 \renewcommand{\arraystretch}{1.18}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
-\titleformat{\section}{\sffamily\bfseries\Large\color{tinta}}{\textcolor{verde}{\thesection}}{.62em}{}
-\titleformat{\subsection}{\sffamily\bfseries\large\color{azul}}{\thesubsection}{.62em}{}
+\titleformat{\section}{\rmfamily\bfseries\Large\color{tinta}}{\textcolor{verde}{\thesection}}{.62em}{}
+\titleformat{\subsection}{\rmfamily\bfseries\large\color{azul}}{\thesubsection}{.62em}{}
 \titlespacing*{\section}{0pt}{11pt}{4pt}
 \titlespacing*{\subsection}{0pt}{8pt}{2pt}
 \captionsetup{hypcap=false,font=small,labelfont={bf,color=azul},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\color{gris}Universidad de los Andes}
-\fancyhead[R]{\sffamily\small\color{gris}Movilidad internacional estudiantil}
-\fancyfoot[L]{\sffamily\footnotesize\color{gris}Juan David Torres Albarracín \quad / \quad Trabajo de grado \quad / \quad 2026}
-\fancyfoot[R]{\sffamily\bfseries\color{azul}\thepage}
+\fancyhead[L]{\rmfamily\small\color{gris}Universidad de los Andes}
+\fancyhead[R]{\rmfamily\small\color{gris}¿Quién participa en la movilidad internacional?}
+\fancyfoot[L]{\rmfamily\footnotesize\color{gris}Juan David Torres Albarracín\quad\textbar\quad \href{mailto:jd.torresa1@uniandes.edu.co}{jd.torresa1@uniandes.edu.co}}
+\fancyfoot[R]{\rmfamily\bfseries\color{azul}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
 \fancypagestyle{inicio}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
 \newcommand{\clave}[1]{\textbf{\color{tinta}#1}}
@@ -46,17 +45,23 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{inicio}
-{\sffamily\bfseries\small\color{verde}UNIVERSIDAD DE LOS ANDES \hfill INGENIERÍA DE SISTEMAS Y COMPUTACIÓN\par}
-\vspace{4pt}
-{\color{verde}\hrule height 1pt}
-\vspace{12pt}
-{\sffamily\bfseries\fontsize{20}{23}\selectfont\color{tinta}¿Quién participa en la movilidad internacional?\par}
-{\sffamily\large\color{azul}Perfiles y brechas de participación en la Universidad de los Andes, 1998--2026\par}
-\vspace{3pt}
-{\sffamily\bfseries Juan David Torres Albarracín \hfill \normalfont\sffamily\small Trabajo de grado, Bogotá, 2026\par}
-\vspace{6pt}
-\begingroup\small
-\clave{Resumen.} Este estudio caracteriza la movilidad internacional de los estudiantes de la Universidad de los Andes a partir de sus historias académicas. Se examinaron doce fuentes institucionales y se construyó una base de 233.987 estudiantes. La presencia de al menos un curso asociado con movilidad permitió identificar a 5.821 de los 140.422 estudiantes de pregrado (4,15\por). Ingeniería concentró el mayor número de participantes (1.529), mientras que Administración presentó la mayor tasa histórica (12,25\por). Entre quienes tenían estrato registrado, los estratos 1 a 3 reunieron el 44,6\por{} del pregrado y el 8,4\por{} de los participantes. Quienes registraron movilidad obtuvieron, en promedio, un percentil de desempeño 21,94 puntos superior dentro de su programa. Sin embargo, más de un tercio de los participantes con información completa perteneció a un grupo cuyo percentil medio fue 42,4. La tasa de inicio entre estudiantes activos de pregrado pasó del 2,22\por{} en 2019 al 1,05\por{} en 2021 y al 2,58\por{} en 2023. Un tablero interactivo permite examinar estas diferencias. Los resultados orientan la exploración de barreras de acceso, aunque la identificación mediante cursos requiere contraste con registros de la Oficina de Internacionalización.
+\begingroup
+\hypersetup{urlcolor=black}
+\setlength{\parskip}{3pt}
+Universidad de los Andes \hfill Ingeniería de Sistemas y Computación\par
+\hrule height .35pt
+\vspace{7pt}
+{\Large\bfseries ¿Quién participa en la movilidad internacional?\par}
+Brechas de participación en la Universidad de los Andes, 1998--2026\par
+\vspace{5pt}
+\textbf{Juan David Torres Albarracín} \hfill Trabajo de grado, Bogotá, 2026\par
+\textbf{Asesores}\par
+Manuel Felipe Porras Tascón \hfill \href{mailto:mf.porras@uniandes.edu.co}{mf.porras@uniandes.edu.co}\par
+Juan Pablo Reyes Gomez \hfill \href{mailto:jp.reyes39@uniandes.edu.co}{jp.reyes39@uniandes.edu.co}\par
+\endgroup
+\vspace{5pt}
+\begingroup
+\clave{Resumen.} La Oficina de Internacionalización necesita saber a quiénes llega la movilidad estudiantil y cuándo ofrecer orientación. Para identificar a los participantes se revisaron doce fuentes académicas y se buscaron cursos de movilidad por nombre o código. En pregrado se identificaron 5.821 participantes entre 140.422 estudiantes (4,15\por). Ingeniería reunió más participantes (1.529) y Administración presentó la tasa más alta (12,25\por). Entre quienes tenían estrato conocido, los estratos 1 a 3 representaron el 44,6\por{} del estudiantado y el 8,4\por{} de los participantes. La primera experiencia se registró, en promedio, cerca del sexto semestre. El tablero permite comparar programas y orientar la difusión antes del quinto semestre. Queda pendiente contrastar los cursos identificados con los registros de la Oficina.
 
 \clave{Palabras clave.} Movilidad estudiantil, internacionalización, educación superior, analítica académica.
 \par\endgroup
@@ -67,7 +72,7 @@ Ingeniería y Administración registraron casi el mismo número de participantes
 La Oficina de Internacionalización debe decidir a qué programas acercarse y en qué momento orientar a sus estudiantes. Una decisión sobre difusión requiere conocer el tamaño de la población, las diferencias entre programas y el avance académico previo a la experiencia. El total de intercambios de un año aporta solo una parte de esa información.
 
 \subsection{Problema}
-Las fuentes disponibles describen cursos, programas y trayectorias sin identificar de forma unívoca cada experiencia internacional. Una persona puede inscribir varios cursos y cambiar de programa. Además, el historial abarca estudiantes con tiempos de observación distintos. ¿Cómo identificar a quienes participan y comparar sus perfiles sin confundir cursos, personas y oportunidades de acceso?
+Las fuentes disponibles describen cursos, programas y trayectorias sin identificar de forma unívoca cada experiencia internacional. Una persona puede inscribir varios cursos y cambiar de programa. Además, el historial abarca estudiantes con tiempos de observación distintos. ¿Cómo identificar a quienes participan y comparar sus características sin confundir cursos, personas y oportunidades de acceso?
 
 \subsection{Justificación}
 Vincular cursos y trayectorias permite comparar unidades de distinto tamaño y detectar qué grupos están subrepresentados. La Oficina puede así dirigir sus consultas sobre barreras de acceso a programas concretos y contrastar los resultados con sus coordinaciones.
@@ -79,15 +84,15 @@ Vincular cursos y trayectorias permite comparar unidades de distinto tamaño y d
 \clave{Objetivos específicos}
 \begin{enumerate}[label=\textbf{OE\arabic*.},leftmargin=3.3em]
 \item Integrar las fuentes institucionales y definir un criterio reproducible para identificar registros de movilidad y estudiantes participantes.
-\item Describir la distribución de la participación por facultad, programa y modalidad, su evolución temporal y el momento de la trayectoria en que aparece el primer registro.
-\item Cuantificar las asociaciones entre participación, desempeño académico y características sociodemográficas, e identificar perfiles entre quienes participan.
+\item Describir la distribución de la participación por facultad, programa y modalidad, su evolución temporal y el momento de la carrera en que ocurre la primera experiencia de internacionalización.
+\item Cuantificar las asociaciones entre participación, desempeño académico y características sociodemográficas.
 \item Implementar y verificar un tablero que permita consultar los indicadores y emplearlos para proponer acciones de orientación y seguimiento.
 \end{enumerate}
 
 \subsection{Alcance}\label{alcance}
-El estudio es observacional, retrospectivo y exploratorio. Abarca los registros de movilidad disponibles desde 1998 hasta el primer semestre de 2026. El corte del tablero corresponde al 11 de noviembre de 2026. La caracterización principal se concentra en pregrado, nivel del programa principal registrado para cada persona. El análisis de cursos por modalidad y la composición anual por estrato incluyen todos los niveles académicos.
+El estudio es observacional, retrospectivo y exploratorio. Abarca los registros de movilidad disponibles desde 1998 hasta el corte del 11 de noviembre de 2026. La caracterización principal se concentra en pregrado, nivel del programa principal registrado para cada persona. El análisis de cursos por modalidad y la composición anual por estrato incluyen todos los niveles académicos.
 
-La ventana para comparar tasas anuales entre grupos va de 2012 a 2023. El límite superior reduce el riesgo de interpretar como definitivos los años con rezago de registro. La serie de cursos muestra también los recuentos posteriores, con 2026 como año parcial. Las trayectorias tienen distinta duración y la población histórica incluye egresados y personas que ya no estudian en la Universidad.
+El Explorador calcula tasas de inicio hasta el corte de 2026. Para comparar grupos se utiliza la serie histórica precalculada de 2012 a 2023. Los datos de 2024 a 2026 pueden tener rezagos de registro y 2026 aún estaba en curso. Las trayectorias tienen distinta duración y la población histórica incluye egresados y personas que ya no estudian en la Universidad.
 
 Se estudia la movilidad identificable en las asignaturas. Quedan fuera las experiencias sin huella en esas fuentes, la predicción individual, la atribución causal y la evaluación del impacto profesional o intercultural de la experiencia.
 
@@ -100,7 +105,7 @@ La sección~\ref{marco} presenta los conceptos de movilidad, participación y as
 \midrule
 OE1 & \ref{diseno} y \ref{integracion}. Fuentes, reglas de identificación y consolidación. La sección~\ref{validacion} verifica los recuentos.\\
 OE2 & \ref{facultades} y \ref{momento}--\ref{inicios}. Distribución por unidad, avance previo, modalidades y cambios en el tiempo.\\
-OE3 & \ref{social}--\ref{perfiles}. Brechas por grupo, diferencias académicas, asociaciones ajustadas y perfiles de participantes.\\
+OE3 & \ref{social}--\ref{academico}. Brechas por grupo, diferencias académicas y asociaciones ajustadas.\\
 OE4 & \ref{tablero}, \ref{validacion} y \ref{discusion}. Diseño de consultas, concordancia de resultados y aplicación a decisiones de la Oficina.\\
 \bottomrule
 \end{tabularx}
@@ -112,35 +117,29 @@ La internacionalización incluye actividades académicas que ponen al estudiante
 
 La posibilidad de participar se configura en varias etapas. El estudiante conoce una convocatoria, evalúa si cumple los requisitos, estima costos, solicita la plaza y decide si la acepta. El historial académico permite observar una inscripción hacia el final de ese recorrido. El mismo resultado de ausencia de registro puede corresponder a desconocimiento, falta de interés, desistimiento, rechazo o una experiencia que se documentó de otro modo.
 
-Netz y Finger \cite{netz} encontraron diferencias de participación según el origen social y el tipo de estancia en la educación superior alemana. Su estudio motiva examinar por separado el acceso y las modalidades en Uniandes. La comparación tiene límites. En Colombia, el estrato clasifica inmuebles residenciales para la prestación de servicios públicos \cite{dane}. En este análisis funciona como indicador indirecto del contexto socioeconómico y no permite conocer los ingresos, el patrimonio ni la financiación de un estudiante.
+Netz y Finger \cite{netz} encontraron diferencias de participación según el origen social y el tipo de estancia en la educación superior alemana. En Japón, Entrich, Netz y Matsuoka~\cite{entrich} observaron que los estudiantes con mayores recursos accedían con más frecuencia a universidades con mejores oportunidades de movilidad. En Uniandes interesa examinar cómo varía la participación entre programas de una misma institución. En Colombia, el estrato clasifica inmuebles residenciales para la prestación de servicios públicos \cite{dane}. En este análisis funciona como indicador indirecto del contexto socioeconómico y no permite conocer los ingresos, el patrimonio ni la financiación de un estudiante.
 
 \subsection{Volumen, representación y tasa de inicio}
-Sea $N_g$ el número de estudiantes del grupo $g$ y $P_g$ el número de ellos con al menos un registro internacional. Si $P$ es el total de participantes en la población de referencia, dos cocientes responden preguntas distintas.
-\[
-  \underbrace{100\,P_g/N_g}_{\text{Tasa histórica del grupo}}
-  \qquad\qquad
-  \underbrace{100\,P_g/P}_{\text{Peso del grupo entre participantes}}
-\]
-El primero mide la frecuencia acumulada dentro del grupo. El segundo indica cuánto aporta el grupo al conjunto de participantes. Para evaluar representación se compara $P_g/P$ con $N_g/N$, restringiendo ambos universos a quienes tienen información de la dimensión estudiada. Una facultad grande puede aportar muchos estudiantes aun cuando su tasa sea baja.
+\clave{Volumen y tasa histórica.} ¿Cuántos estudiantes participaron y qué porcentaje representan dentro de su grupo? En Ingeniería Industrial participaron 734 de 12.692 estudiantes de pregrado. El volumen es 734. Para obtener la tasa histórica, se divide 734 entre 12.692 y se multiplica por 100. El resultado es 5,78\por.
 
-Sea $A_{gt}$ el conjunto de estudiantes del grupo $g$ con al menos un registro de rendimiento en el año $t$, y $T_i$ el año del primer curso de movilidad de la persona $i$. La tasa anual de inicio es
-\[
-  I_{gt}=100\,\frac{\left|\{i\in A_{gt}\,:\,T_i=t\}\right|}{|A_{gt}|}.
-\]
-Cada persona cuenta una vez por año activo y puede aportar un solo inicio en toda su trayectoria. El denominador incluye a quienes ya habían participado. Por ello, $I_{gt}$ describe la frecuencia de nuevos registros entre activos y difiere de la probabilidad de iniciar entre quienes todavía podrían hacerlo.
+\clave{Representación.} ¿Qué proporción de los participantes pertenece a ese grupo? En Ingeniería, 734 de los 1.529 participantes estudiaban Industrial (48,0\por). Como Industrial reunía al 25,9\por{} del estudiantado de la facultad, su presencia entre los participantes fue mayor que su peso en la facultad. En ambas proporciones se consideran solo estudiantes con información sobre la característica analizada.
 
-\subsection{Asociaciones y perfiles}
-Comparar participantes con el resto de pregrado permite identificar diferencias promedio. Agrupar únicamente a quienes participaron responde otra pregunta, la de cuánta diversidad oculta ese promedio. Se emplean tamaños del efecto para la primera comparación y distancias entre perfiles estandarizados para la segunda. Los faltantes pueden alterar la población descrita~\cite{little}.
+\clave{Tasa anual de inicio.} De cada 100 estudiantes activos del grupo, ¿cuántos tuvieron su primera experiencia de internacionalización ese año? Se divide el número de quienes iniciaron ese año entre el total de estudiantes activos del grupo y se multiplica por 100. Por ejemplo, si 10 de 500 estudiantes activos iniciaron una experiencia por primera vez, la tasa fue del 2\por.
+
+Se considera activo a quien tiene al menos un registro de rendimiento académico en el año. Cada estudiante se cuenta una sola vez por año, incluso si ya participó antes. Solo su primer curso de movilidad cuenta como inicio.
+
+\subsection{Asociaciones académicas y sociodemográficas}
+Comparar participantes con el resto de pregrado permite identificar diferencias promedio. Los tamaños del efecto permiten comparar la magnitud de las diferencias entre variables. Los faltantes pueden alterar la población descrita~\cite{little}.
 
 \newpage
 \section{Análisis y diseño de la solución}\label{diseno}
-\subsection{Necesidades de información}
-La Oficina necesita pasar de una pregunta institucional a una unidad académica específica. El analista requiere reproducir una consulta, la coordinación necesita comparar grupos y el equipo técnico debe poder actualizar las cifras. Se adoptó el proceso CRISP-DM \cite{crisp} para organizar el examen de fuentes, la preparación, el análisis y la evaluación. El inventario mostró que la variable central debía construirse antes de definir cualquier indicador.
+\subsection{Necesidades de información y requisitos}
+La Oficina necesita comparar la participación por año, nivel, facultad y programa. El tablero debe mostrar los recuentos que sustentan cada tasa y reproducir los resultados al repetir los filtros sobre el mismo corte. La publicación exige proteger la identidad de los estudiantes y revisar las combinaciones con pocos casos. Se siguieron las etapas de comprensión, preparación y evaluación de CRISP-DM~\cite{crisp}.
 
-El diseño separó tres unidades. El \emph{registro} corresponde a una fila de curso, estudiante y periodo. La \emph{persona} reúne sus registros a lo largo de la historia observada. La unidad \emph{estudiante--año} permite reconstruir la población activa. Por ejemplo, dos cursos en 2019 y uno en 2020 aportan tres registros, un participante y un solo inicio en 2019, siempre que ese sea su primer año con movilidad. Para la tasa de inicio se exige además actividad ese año.
+El diseño distingue tres unidades de análisis. El \emph{registro} corresponde a una fila de curso, estudiante y periodo. La \emph{persona} reúne sus registros a lo largo de la historia observada. La unidad \emph{estudiante--año} permite reconstruir la población activa. Por ejemplo, dos cursos en 2019 y uno en 2020 aportan tres registros, un participante y un solo inicio en 2019, siempre que ese sea su primer año con movilidad. Para la tasa de inicio se exige además actividad ese año.
 
 \subsection{Selección y calidad de las fuentes}
-Se caracterizaron doce archivos institucionales en formato Parquet. La tabla~\ref{fuentes} presenta los siete que aportan directamente a la construcción de la base por estudiante. Los demás describen programas, grados, opciones, momento académico y percentiles académicos. El inventario permitió identificar qué fuentes repetían estudiantes y en cuáles era necesario elegir un periodo de referencia.
+Se caracterizaron doce archivos institucionales en formato Parquet. La tabla~\ref{fuentes} presenta los siete que aportan directamente a la construcción de la base por estudiante. Los demás describen programas, grados, opciones, momento académico y percentiles académicos. Se revisaron las claves repetidas y los periodos disponibles en cada fuente.
 
 \begin{minipage}{\linewidth}
 \captionof{table}{Fuentes utilizadas en la integración y función de cada una.}\label{fuentes}
@@ -158,29 +157,32 @@ Exámenes de clasificación & 79.599 & Clasificación en inglés y matemáticas.
 Créditos del plan de estudios & 30.771 & Créditos completados frente a los requeridos.\\
 \bottomrule
 \end{tabularx}
-\nota{Datos del inventario institucional del proyecto (cuadernos 01 y 02). Las filas corresponden a distintas unidades y no deben sumarse para estimar la población.}
+\nota{Inventario de fuentes y diagnóstico de calidad, cuadernos 01 y 02~\cite{calidad}. Las filas corresponden a distintas unidades y no deben sumarse para estimar la población.}
 \end{minipage}
 
 \subsection{Identificación de la movilidad}\label{senal}
-Se corrigieron inconsistencias de codificación de caracteres antes de comparar los nombres en mayúsculas. La regla selecciona cursos cuyo nombre contiene expresiones como \emph{intercambio}, \emph{doble titulac}, \emph{semana internacional}, \emph{viaje internacional}, \emph{international exchange} o \emph{study abroad}, o cuyo código está en el catálogo de movilidad. Por ejemplo, DECA-2201 e INTL-2201 permiten recuperar asignaturas inscritas por unidades distintas.
+La sección 1 del cuaderno 02 de calidad de datos muestra cómo se corrigieron los errores de codificación. Por ejemplo, «DOBLE TITULACIËN» pasa a «DOBLE TITULACIÓN». El proceso de identificación aplica la función de corrección antes de convertir los nombres de los cursos a mayúsculas y buscar coincidencias~\cite{calidad}.
+
+La regla selecciona cursos cuyo nombre contiene expresiones como \emph{intercambio}, \emph{doble titulac}, \emph{semana internacional}, \emph{viaje internacional}, \emph{international exchange} o \emph{study abroad}, o cuyo código está en el catálogo de movilidad. Por ejemplo, DECA-2201 e INTL-2201 permiten recuperar asignaturas inscritas por unidades distintas.
 
 La clasificación posterior utiliza el nombre y conserva las cinco modalidades internacionales. El intercambio nacional y los casos sin modalidad internacional reconocida quedan excluidos. Se cuenta la inscripción con independencia del resultado académico. Por tanto, una persona con un curso retirado puede figurar entre los participantes. En todo el artículo, \emph{sin registro} significa que la regla no encontró una coincidencia en las fuentes observadas.
 
 \newpage
 \section{Implementación de la solución}\label{implementacion}
 \subsection{Integración y construcción de variables}\label{integracion}
-El procesamiento en Python conserva una fila por estudiante de la tabla de información actual. Primero unifica los nombres de la clave seudonimizada y corrige las cadenas de texto afectadas por la interpretación de UTF-8 como CP437 o CP850. Después, el módulo \texttt{internationalization.py} extrae los cursos de movilidad y calcula el primer periodo, el número de registros y la modalidad más frecuente de cada persona. La modalidad principal puede diferir de la del primer curso.
+El procesamiento conserva una fila por estudiante de la tabla de información actual. Al extraer los cursos de movilidad, se corrigen los textos del historial de materias y se unifica el nombre de la clave seudonimizada del estudiante. Luego se agrupan los cursos por estudiante para identificar el primer periodo de movilidad, el número de cursos de movilidad y la modalidad más frecuente. Esta última puede diferir de la del primer curso de movilidad.
 
-El módulo \texttt{build\_dataset.py} agrega las fuentes longitudinales antes de unirlas por la izquierda a la población de referencia. Conserva el último promedio general acumulado (PGA) disponible, los créditos del último periodo, el avance y percentil más recientes y el registro de Saber 11 con mayor puntaje global. Los exámenes de clasificación y el cálculo de créditos se ordenan por fecha. El resultado contiene 233.987 estudiantes y 44 variables. La ausencia de un curso internacional se codifica como cero en el indicador de participación. Los atributos académicos faltantes se mantienen como desconocidos.
+El cuaderno 03 de preparación de datos ejecuta la integración de las fuentes~\cite{preparacion}. El proceso resume los datos longitudinales por estudiante y los incorpora a la población de referencia sin excluir a quienes carecen de registros en alguna fuente. Conserva el último promedio general acumulado (PGA) disponible, los créditos del último periodo, el avance y percentil más recientes y el registro de Saber 11 con mayor puntaje global. Los exámenes de clasificación y el cálculo de créditos se ordenan por fecha. El resultado contiene 233.987 estudiantes y 44 variables. La ausencia de un curso internacional se codifica como cero en el indicador de participación. Los atributos académicos faltantes se mantienen como desconocidos.
 
 La adscripción a facultad y programa se toma del programa principal de la ficha estudiantil. Esta decisión evita el doble conteo de quienes cursan dos programas, aunque puede atribuir una experiencia a una unidad distinta de la que la gestionó. El avance previo se estudia por separado en la sección~\ref{momento}, pues el último valor disponible suele corresponder a una etapa posterior.
 
-\subsection{Comparación estadística y agrupamiento}\label{metodos}
+\subsection{Comparación estadística}\label{metodos}
 Para cada variable numérica se utilizaron las observaciones con dato en cada grupo. Se calculó la diferencia de medias, su intervalo de confianza del 95\por{} mediante el método de Welch y la $d$ de Cohen, que divide la diferencia por la desviación estándar agrupada \cite{cohen}. Se complementó la prueba de Welch con la de Mann--Whitney. Para variables categóricas se usaron la prueba de independencia $\chi^2$ y la $V$ de Cramér. La corrección de Benjamini y Hochberg se aplicó por separado a las pruebas principales numéricas y categóricas, con una tasa de falsos descubrimientos del 5\por{} \cite{bh}.
 
 El modelo logístico estimó asociaciones conjuntas para el último PGA, el avance, el puntaje global de Saber 11 y la edad. Se usaron casos completos, variables estandarizadas, ponderación inversa a la frecuencia de cada clase y ajuste sin penalización. Se excluyeron medidas redundantes, como el percentil junto al PGA. Se calcularon intervalos percentiles con 1.000 remuestras de estudiantes, repitiendo la estandarización en cada una. Los coeficientes exponenciados expresan razones de momios por desviación estándar, manteniendo fijas las demás variables del modelo.
 
-Para caracterizar a los participantes se aplicó $k$-medias con distancia euclídea a cinco rasgos estandarizados. Se ensayaron entre dos y diez grupos con diez inicializaciones por valor de $k$ y semilla 42. Se examinó la inercia y se estimó la silueta en una submuestra de 4.000 casos \cite{sil}. Se eligió el menor $k$ con silueta a lo sumo 0,02 por debajo del máximo y sin grupos de tamaño inferior al mayor entre 30 y el 3\por{} de los casos. El estrato, la facultad y Saber 11 se reservaron para describir los grupos después del ajuste.
+\subsection{Decisiones de diseño}
+Una tabla de cursos permite contar inscripciones, pero una persona puede aparecer varias veces. Una tabla con una fila por estudiante evita ese doble conteo y pierde el detalle de cada curso. Por ello, el tablero conserva los recuentos por modalidad y año por separado y utiliza los patrones de actividad para reconstruir los denominadores anuales. Las consultas operan sobre datos agregados y se pueden repetir sin acceder a los archivos institucionales.
 
 \newpage
 \subsection{Tablero de consulta}\label{tablero}
@@ -198,22 +200,23 @@ La pestaña \emph{Insights} mantiene los universos de cada análisis aunque camb
 \clave{Vista y selección} & \clave{Interpretación}\\
 \midrule
 Explorador, pregrado sin filtro anual & Personas con al menos un registro en toda la historia, divididas por el total de pregrado.\\
-Explorador, pregrado e Ingeniería, año 2023 & Primeros registros en 2023 entre estudiantes de la facultad con actividad ese año.\\
-Explorador, modalidad y resultado & Modalidad más frecuente por persona y resultado de su primer curso registrado.\\
+Explorador, pregrado, año 2026 & Inicios de movilidad entre estudiantes activos en 2026 hasta el 11 de noviembre.\\
+Explorador, modalidad y resultado & Modalidad más frecuente por persona y resultado de su primer curso de movilidad.\\
 \emph{Insights}, composición histórica & Distribución de quienes inician en el año, con dato en la dimensión consultada.\\
-\emph{Insights}, perfiles de participantes & Grupos calculados sobre participantes de pregrado con los cinco rasgos disponibles.\\
 \bottomrule
 \end{tabularx}
 \end{minipage}
 
 \section{Validación de la solución}\label{validacion}
-El cuaderno 03 registra 9.526 cursos asociados a 8.067 identificadores distintos. Al cruzarlos con la tabla de información actual, 8.036 tuvieron correspondencia (99,62\por). Los 31 restantes aportan al recuento de cursos, pero quedan fuera de los perfiles y las tasas por estudiante.
+El cuaderno 03 registra 9.526 cursos asociados a 8.067 identificadores distintos. Al cruzarlos con la tabla de información actual, 8.036 tuvieron correspondencia (99,62\por). Los 31 restantes aportan al recuento de cursos, pero quedan fuera de las comparaciones y tasas por estudiante.
 
-Se compararon los resultados precalculados con los obtenidos al ejecutar las funciones de filtrado y agregación del Explorador sobre el archivo del 11 de noviembre. La prueba de concordancia contrasta el universo, la selección de pregrado, los cruces de facultad y programa, las categorías publicadas del análisis comparativo y los totales de perfiles y resultados académicos.
+\clave{Método.} Se compararon los resultados precalculados con los obtenidos al ejecutar las funciones de filtrado y agregación del Explorador sobre el archivo del 11 de noviembre. La prueba de concordancia contrasta el universo, la selección de pregrado, los cruces de facultad y programa, las categorías publicadas del análisis comparativo y los totales de resultados académicos.
 
-Para cada año de 2012 a 2023 se reconstruyeron los activos y sus primeros registros a partir de patrones de actividad. Las 350 celdas publicadas de estrato, género, facultad, nivel y admisión coincidieron en numerador y denominador. Las tasas coincidieron a dos decimales. Ningún numerador superó su denominador y todas las celdas alcanzaron el mínimo de 100 activos. La serie de facultades agrupa como «Otras» las unidades fuera de las ocho principales.
+\clave{Resultados.} Se reconstruyeron los activos y los inicios de 2012 a 2023. En las 350 celdas de estrato, género, facultad, nivel y admisión coincidieron ambos recuentos y las tasas a dos decimales. Cada celda tuvo al menos 100 activos y los inicios nunca superaron ese total.
 
-Los dos cálculos comparten el origen de los datos. Su concordancia verifica la implementación de los indicadores. La sensibilidad del criterio de movilidad y la usabilidad con personal de la Oficina quedan abiertas a validación externa.
+Se sumaron los activos de todos los niveles, contando a cada estudiante una vez por año activo. Las ocho facultades con mayor suma entre 2012 y 2023 fueron Administración, Arquitectura y Diseño, Artes y Humanidades, Ciencias, Ciencias Sociales, Derecho, Economía e Ingeniería. Las demás se agruparon en «Otras» para calcular los inicios y los activos de cada año.
+
+La prueba exige recuentos idénticos y admite hasta 0,005 puntos porcentuales de diferencia por redondeo. Ambos cálculos usan la misma fuente. Queda por validar con la Oficina la sensibilidad del criterio de movilidad y la usabilidad del tablero.
 
 \newpage
 \section{Resultados}\label{resultados}
@@ -276,6 +279,7 @@ En las ocho unidades de la figura~\ref{mapa}, el estrato 6 registró una tasa ma
 Las mujeres registraron una tasa de 4,65\por{} (3.134 de 67.347) y los hombres de 3,68\por{} (2.687 de 73.019). Los 56 casos sin género informado carecían de registro de movilidad. La asociación con género ($V=0{,}02$) fue inferior a la de admisión ($0{,}08$), facultad ($0{,}14$) y estrato ($0{,}15$). Estas medidas resumen el conjunto de categorías, incluidos los faltantes codificados como categoría propia.
 
 \newpage
+\begingroup\renewcommand{\arraystretch}{1.02}\setlength{\parskip}{3pt}
 \subsection{Desempeño académico y factores asociados}\label{academico}
 Los participantes presentaron un PGA medio de 4,14 frente a 3,81 entre quienes no tenían registro. La diferencia de 0,33 puntos tuvo un intervalo de confianza del 95\por{} de 0,32 a 0,34. Al comparar la posición relativa dentro del programa, la distancia fue de 21,94 puntos de percentil (IC del 95\por{} de 21,30 a 22,58). La tabla~\ref{academicas} permite contrastar estas diferencias en una escala común.
 
@@ -305,129 +309,114 @@ Saber 11, lectura crítica & 66,79 & 5.055 & 66,93 & 116.323 & $-0{,}01$\\
 
 La mayor diferencia estandarizada se observó en opciones inscritas, pese a que la mediana fue cero en ambos grupos. La asimetría de esta variable aconseja interpretar la media junto con su distribución. En Saber 11, inglés mostró una diferencia de 7,18 puntos, mientras que en lectura crítica el intervalo de la diferencia incluyó cero (de $-0{,}38$ a $0{,}11$). El contraste de inglés solo cubrió al 46,0\por{} de participantes.
 
-\grafico{asociaciones_ajustadas}{Modelo logístico en 31.076 casos completos de pregrado. Los segmentos representan intervalos del 95\por{} por remuestreo. La línea en 1 indica ausencia de asociación ajustada.}{modelo}
+\begin{minipage}{\linewidth}\centering\includegraphics[width=.84\linewidth]{asociaciones_ajustadas}\captionof{figure}{Modelo logístico en 31.076 casos completos de pregrado. Los segmentos representan intervalos del 95\por{} por remuestreo. La línea en 1 indica ausencia de asociación ajustada.}\label{modelo}\end{minipage}
 
 En el modelo conjunto, el avance y el PGA mostraron las mayores asociaciones positivas (figura~\ref{modelo}). Una desviación estándar adicional de avance correspondió a multiplicar por 2,53 los momios estimados de registrar movilidad. Este cociente no equivale a multiplicar la probabilidad por 2,53. El modelo cubrió el 22,1\por{} de pregrado y no incluyó estrato ni facultad. Por ello, no permite establecer si la brecha socioeconómica persiste al igualar el desempeño.
 
-\newpage
-\subsection{Perfiles entre quienes participan}\label{perfiles}
-¿Hasta qué punto la media de los participantes representa a quienes hacen movilidad? Para responder se examinaron los 5.815 participantes de pregrado con información completa en las cinco variables de agrupamiento. Se excluyeron seis por datos faltantes.
+\subsection{Avance previo a la primera experiencia de internacionalización}\label{momento}
+En 5.804 de los 5.821 participantes, el avance medio previo al primer registro de internacionalización fue de 6,32 semestres equivalentes (50\por{} central entre 5,63 y 7,15), frente a 8,75 en su última observación~\cite{presentacion}. Usar el último dato retrasaría la orientación más de dos semestres.
 
-La solución de dos grupos obtuvo la silueta media estimada más alta (0,283), seguida de las de tres (0,259) y cuatro (0,237). A partir de siete aparecieron grupos con menos del 3\por{} de los participantes. La silueta compara la proximidad de cada observación a su grupo con la proximidad al grupo vecino. El valor obtenido indica una separación limitada. Los promedios de la tabla~\ref{grupos} resumen perfiles que pueden solaparse.
-
-\begin{minipage}{\linewidth}
-\captionof{table}{Perfiles académicos de los participantes de pregrado según $k$-medias.}\label{grupos}
-\small
-\begin{tabularx}{\linewidth}{@{}Lrr@{}}
-\toprule
-\clave{Característica} & \clave{Grupo 1} & \clave{Grupo 2}\\
-\midrule
-Participantes & 3.761 (64,7\por) & 2.054 (35,3\por)\\
-\midrule
-Percentil medio de PGA dentro del programa & 81,5 & 42,4\\
-Último PGA medio & 4,29 & 3,86\\
-Avance medio en semestres equivalentes & 8,9 & 8,9\\
-Proporción media de créditos aprobados & 96,6\por & 90,0\por\\
-Edad media en la ficha, años & 30,6 & 31,3\\
-\midrule
-Saber 11 global, media (casos con dato) & 372,03 (1.841) & 360,91 (876)\\
-Saber 11 inglés, media (casos con dato) & 85,19 (1.810) & 83,42 (865)\\
-\bottomrule
-\end{tabularx}
-\nota{Las cinco filas centrales corresponden a los rasgos usados para formar los grupos. Los puntajes de Saber 11 se utilizaron únicamente para describirlos. Cálculos del cuaderno 08.}
-\end{minipage}
-
-La diferencia más clara fue la posición relativa en el programa, con 39,1 puntos de percentil entre grupos. Ingeniería y Administración lideraron en ambos grupos. Arquitectura y Diseño representó el 17,1\por{} del primero y el 9,9\por{} del segundo. El avance medio redondeado fue idéntico en ambos grupos. El segundo grupo reunió a más de un tercio de los casos y su posición media quedó por debajo de la mediana de sus programas. Una estrategia de difusión limitada a los percentiles superiores dejaría por fuera parte de los perfiles observados.
-
-\subsection{Avance previo a la primera movilidad}\label{momento}
-El análisis longitudinal de la presentación del proyecto \cite{presentacion} vinculó a 5.804 de los 5.821 participantes con el avance del periodo anterior a su primer registro. El avance reportado fue de 6,32 semestres equivalentes antes del primer registro, con el 50\por{} central entre 5,63 y 7,15. En la última observación de esas mismas personas, el avance fue de 8,75 semestres. Usar este último dato para programar la orientación situaría la movilidad más de dos semestres después del momento observado.
-
-Entre 2015 y 2019 ($n=1.298$), el 19,3\por{} inició con menos de cinco semestres de avance. En 2022--2023 ($n=743$), esa proporción bajó al 12,1\por{} y la mediana pasó de 6,00 a 6,25. La fracción con siete o más semestres aumentó del 24,2\por{} al 28,3\por. Las ventanas comparadas difieren en duración y mezcla de modalidades. El contraste describe ambas ventanas sin suponer un retraso continuo en cada cohorte.
+De 2015--2019 ($n=1.298$) a 2022--2023 ($n=743$), la mediana pasó de 6,00 a 6,25 semestres. La proporción con menos de cinco semestres bajó del 19,3\por{} al 12,1\por{} y la de siete o más subió del 24,2\por{} al 28,3\por. Las ventanas difieren en duración y modalidades.
 
 \newpage
+\endgroup
 \subsection{Modalidades y evolución temporal}\label{modalidades}
-El historial de materias reunió 9.526 registros de movilidad en todos los niveles. El intercambio internacional representó el 81,10\por{} de esos cursos. La composición varió entre unidades. En Arquitectura y Diseño, 970 de 972 registros correspondieron a intercambio internacional. En Ingeniería, la doble titulación aportó 477 de 2.398 (19,9\por). En Administración, los viajes y las semanas internacionales sumaron 929 de 3.019 (30,8\por).
+El historial de materias reunió 9.526 registros de movilidad en todos los niveles. El intercambio internacional representó el 81,10\por{} de esos cursos. La composición varió entre facultades. En Arquitectura y Diseño, 970 de 972 registros correspondieron a intercambio internacional. En Ingeniería, la doble titulación aportó 477 de 2.398 (19,9\por). En Administración, los viajes y las semanas internacionales sumaron 929 de 3.019 (30,8\por).
 
 \begin{minipage}{\linewidth}
-\captionof{table}{Registros de cursos por modalidad en todos los niveles. Las dos últimas columnas comparan años completos antes y después de la caída de 2020.}\label{modalidadtab}
+\captionof{table}{Cursos de movilidad por modalidad en todos los niveles académicos, años seleccionados.}\label{modalidadtab}
 \small
-\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Lrrrrrrr@{}}
 \toprule
-\clave{Modalidad} & \clave{Total histórico} & \clave{Proporción} & \clave{2019} & \clave{2023}\\
+\clave{Modalidad} & \clave{Histórico} & \clave{Peso} & \clave{2019} & \clave{2023} & \clave{2024} & \clave{2025} & \clave{2026*}\\
 \midrule
-Intercambio internacional & 7.726 & 81,10\por & 378 & 435\\
-Doble titulación & 817 & 8,58\por & 21 & 90\\
-Viaje internacional de estudio & 559 & 5,87\por & 24 & 0\\
-Semana internacional & 396 & 4,16\por & 24 & 60\\
-Intercambio virtual & 28 & 0,29\por & 0 & 0\\
+Intercambio internacional & 7.726 & 81,10\por & 378 & 435 & 409 & 444 & 444\\
+Doble titulación & 817 & 8,58\por & 21 & 90 & 86 & 79 & 80\\
+Viaje internacional de estudio & 559 & 5,87\por & 24 & 0 & 0 & 0 & 0\\
+Semana internacional & 396 & 4,16\por & 24 & 60 & 47 & 59 & 57\\
+Intercambio virtual & 28 & 0,29\por & 0 & 0 & 7 & 13 & 0\\
 \midrule
-\clave{Total} & \textbf{9.526} & \textbf{100,00\por} & \textbf{447} & \textbf{585}\\
+\clave{Total} & \textbf{9.526} & \textbf{100,00\por} & \textbf{447} & \textbf{585} & \textbf{549} & \textbf{595} & \textbf{581}\\
 \bottomrule
 \end{tabularx}
+\nota{El peso se calcula sobre los 9.526 cursos desde 1998. * El corte del 11 de noviembre de 2026 incluye ambos semestres.}
 \end{minipage}
 
-En 2020 se registraron 257 cursos, un descenso del 42,5\por{} frente a 2019. El promedio anual de 2022--2023 fue de 543,5, un 31,3\por{} superior al promedio de 2015--2019 (414). La doble titulación aportó 69 de los 138 registros adicionales entre 2019 y 2023. El aumento de intercambios y semanas internacionales compensó también la reducción de los viajes clasificados como tales.
+En 2020 se registraron 257 cursos, un 42,5\por{} menos que en 2019. La doble titulación aportó 69 de los 138 registros adicionales entre 2019 y 2023. Tras bajar a 549 en 2024, el total subió a 595 en 2025. De los 46 cursos adicionales, 35 fueron intercambios internacionales. Las semanas internacionales sumaron 12 y el intercambio virtual, seis. La doble titulación cayó en siete.
 
-\grafico{evolucion_movilidad}{Evolución de los registros y de los inicios. El panel A incluye todos los cursos desde 2010 y un cierre parcial de 2026. El panel B emplea estudiantes únicos de pregrado por año activo en la ventana comparable. Elaboración propia con las series del tablero.}{temporal}
+Al corte de 2026 se registraron 581 cursos, entre ellos 444 intercambios internacionales, tantos como en todo 2025. De los 581 cursos, 257 corresponden al primer semestre, 267 al segundo y 57 a otros códigos de periodo.
+
+\grafico{evolucion_movilidad}{Evolución de los registros y de los inicios. El panel A cuenta cursos de todos los niveles desde 2010 hasta el corte de 2026. El panel B muestra la tasa de inicio entre estudiantes activos de pregrado en la serie comparable de 2012 a 2023. Elaboración propia con datos del tablero.}{temporal}
 
 En el historial, 9.054 de los 9.526 cursos figuraban como aprobados (95,05\por). Otros 267 constaban como no terminados y 92 como reprobados. El resto correspondía a retiros, pendientes, incompletos o falta de información. La aprobación describe un resultado académico por curso. La satisfacción, el aprendizaje intercultural y la culminación de una estancia completa requieren instrumentos distintos.
 
 \newpage
 \subsection{Inicios entre estudiantes activos y composición anual}\label{inicios}
-El volumen de cursos y la tasa de inicio alcanzaron sus mínimos en años distintos dentro de la ventana 2012--2023 (figura~\ref{temporal}). En pregrado, 300 de 13.498 activos iniciaron en 2019 (2,22\por). En 2020 lo hicieron 158 de 13.552 (1,17\por) y en 2021, 145 de 13.839 (1,05\por). La tasa subió al 2,42\por{} en 2022 y al 2,58\por{} en 2023. La diferencia entre 2019 y 2023 fue de 0,36 puntos porcentuales.
+Entre 2012 y 2023, el mínimo de cursos se registró en 2020 y el de la tasa de inicio en 2021 (figura~\ref{temporal}). En pregrado, 300 de 13.498 activos iniciaron en 2019 (2,22\por). En 2020 lo hicieron 158 de 13.552 (1,17\por) y en 2021, 145 de 13.839 (1,05\por). La tasa subió al 2,42\por{} en 2022 y al 2,58\por{} en 2023. El aumento frente a 2019 fue de 0,36 puntos porcentuales.
+
+El Explorador permite extender la consulta a 2024, 2025 y 2026. Los resultados de estos tres periodos son provisionales por posibles rezagos de registro. El corte de 2026 incluye actividad de ambos semestres.
 
 \begin{minipage}{\linewidth}
-\captionof{table}{Primeros registros entre activos de pregrado por facultad. Comparación de cuatro unidades incluidas en la presentación del proyecto.}\label{iniciosfac}
+\captionof{table}{Tasa de inicio de la primera experiencia de internacionalización en pregrado por facultad.}\label{iniciosfac}
 \small
+\setlength{\tabcolsep}{4pt}
+\newcommand{\dato}[2]{\shortstack[r]{#1\por\\[2pt]{\footnotesize #2}}}
 \begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
 \toprule
-& \multicolumn{2}{c}{\clave{2019}} & \multicolumn{2}{c}{\clave{2023}} & \clave{Cambio}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-\clave{Unidad} & \clave{Inicios/activos} & \clave{Tasa} & \clave{Inicios/activos} & \clave{Tasa} & \clave{(pp)}\\
+\clave{Facultad} & \clave{2019} & \clave{2023} & \clave{2024} & \clave{2025} & \clave{2026*}\\
 \midrule
-Administración & 74/1.433 & 5,16\por & 139/1.812 & 7,67\por & $+2{,}51$\\
-Arquitectura y Diseño & 28/1.680 & 1,67\por & 57/1.972 & 2,89\por & $+1{,}22$\\
-Ingeniería & 83/4.498 & 1,85\por & 98/4.527 & 2,16\por & $+0{,}32$\\
-Ciencias Sociales & 37/1.310 & 2,82\por & 29/1.303 & 2,23\por & $-0{,}60$\\
+Administración & \dato{5,16}{74/1.433} & \dato{7,67}{139/1.812} & \dato{4,97}{95/1.912} & \dato{6,02}{120/1.994} & \dato{7,89}{136/1.724}\\[4pt]
+Arquitectura y Diseño & \dato{1,67}{28/1.680} & \dato{2,89}{57/1.972} & \dato{2,74}{57/2.077} & \dato{2,17}{47/2.170} & \dato{3,24}{63/1.945}\\[4pt]
+Ingeniería & \dato{1,85}{83/4.498} & \dato{2,16}{98/4.527} & \dato{2,10}{100/4.755} & \dato{2,50}{127/5.085} & \dato{2,51}{122/4.858}\\[4pt]
+Ciencias Sociales & \dato{2,82}{37/1.310} & \dato{2,23}{29/1.303} & \dato{1,52}{21/1.383} & \dato{1,98}{28/1.411} & \dato{2,67}{34/1.272}\\
 \midrule
-\clave{Todo pregrado} & 300/13.498 & 2,22\por & 394/15.259 & 2,58\por & $+0{,}36$\\
+\clave{Todo pregrado} & \dato{2,22}{300/13.498} & \dato{2,58}{394/15.259} & \dato{2,39}{376/15.707} & \dato{2,67}{441/16.540} & \dato{3,00}{456/15.200}\\
 \bottomrule
 \end{tabularx}
-\nota{El cambio se expresa en puntos porcentuales (pp) y se calculó antes del redondeo. El total comprende todas las unidades. Se aplicaron los filtros de año, nivel y facultad del Explorador.}
+\nota{Debajo de cada tasa se muestran los inicios y el total de estudiantes activos del periodo. El total de pregrado incluye todas las facultades. En ambas tablas, el asterisco indica el corte del 11 de noviembre de 2026.}
 \end{minipage}
 
-Administración registró 65 inicios adicionales y Ciencias Sociales, ocho menos. En Ingeniería la población activa se mantuvo próxima a 4.500 estudiantes y los inicios aumentaron en 15. La recuperación agregada encubre así trayectorias distintas que conviene examinar con cada coordinación.
+Entre 2019 y 2023, Administración sumó 65 inicios y Ciencias Sociales registró ocho menos. En 2024 la tasa de pregrado bajó al 2,39\por{} y en 2025 subió al 2,67\por{} (tabla~\ref{iniciosfac}). Al corte de 2026, 456 de 15.200 estudiantes activos iniciaron una experiencia (3,00\por).
 
-\clave{¿Cambió la representación por estrato?} Para responder se consideran ahora todos los niveles y solo los primeros registros con estrato conocido. Hubo 366 de estos casos en 2019, de un total de 397 inicios, y 439 en 2023, de 487. La tabla~\ref{composicion} separa la variación en personas de la variación en su peso relativo.
+\clave{¿Cómo cambió la composición por estrato?} La tabla~\ref{composicion} incluye todos los niveles académicos. Cada porcentaje indica qué parte de los primeros registros de internacionalización con estrato conocido corresponde a cada grupo.
 
 \begin{minipage}{\linewidth}
-\captionof{table}{Composición de los primeros registros con estrato conocido, todos los niveles.}\label{composicion}
+\captionof{table}{Inicios de movilidad por estrato y porcentaje del total con estrato conocido.}\label{composicion}
 \small
-\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
 \toprule
-\clave{Estratos} & \clave{Inicios 2019} & \clave{Peso en 2019} & \clave{Inicios 2023} & \clave{Peso en 2023}\\
+\clave{Estratos} & \clave{2019} & \clave{2023} & \clave{2024} & \clave{2025} & \clave{2026*}\\
 \midrule
-1 a 3 & 44 & 12,0\por & 44 & 10,0\por\\
-4 & 58 & 15,8\por & 94 & 21,4\por\\
-5 y 6 & 264 & 72,1\por & 301 & 68,6\por\\
+1 a 3 & 44 (12,0\por) & 44 (10,0\por) & 23 (5,7\por) & 48 (10,7\por) & 33 (7,2\por)\\
+4 & 58 (15,8\por) & 94 (21,4\por) & 100 (24,6\por) & 67 (14,9\por) & 95 (20,7\por)\\
+5 y 6 & 264 (72,1\por) & 301 (68,6\por) & 283 (69,7\por) & 335 (74,4\por) & 331 (72,1\por)\\
+\midrule
+\clave{Con estrato} & 366 & 439 & 406 & 450 & 459\\
+Total de inicios & 397 & 487 & 440 & 499 & 488\\
 \bottomrule
 \end{tabularx}
-\nota{Los porcentajes se obtienen de los conteos sin redondear. La suma puede diferir de 100\por{} por redondeo.}
+\nota{El total incluye a quienes carecen de dato de estrato. La suma de los porcentajes puede diferir de 100\por{} por redondeo.}
 \end{minipage}
 
-Los estratos 1 a 3 tuvieron 44 inicios en ambos años. Su peso disminuyó porque el conjunto creció. Los estratos 5 y 6 también perdieron peso relativo, aunque sumaron 37 inicios adicionales. En el estrato 6, la tasa entre activos incluso aumentó del 3,78\por{} (160 de 4.231) al 4,37\por{} (198 de 4.533). Una caída en la composición puede coexistir con un aumento en la tasa de inicio.
+Los estratos 1 a 3 registraron 44 inicios tanto en 2019 como en 2023. Su peso bajó del 12,0\por{} al 10,0\por{} porque creció el total con estrato conocido. En 2024 y 2025 registraron 23 y 48 inicios, respectivamente. Al corte de 2026, 33 de los 459 inicios con estrato conocido correspondieron a estos estratos.
 
 \newpage
 \section{Discusión}\label{discusion}
 \subsection{Implicaciones para la Oficina de Internacionalización}
-El caso de Ingeniería muestra por qué una campaña puede beneficiarse de comparar programas dentro de una misma facultad. De sus 48.991 estudiantes históricos, 47.462 carecen de registro de movilidad. Este número incluye trayectorias cerradas y personas que pudieron no ser elegibles. Su utilidad es señalar dónde profundizar el diagnóstico. Para definir el tamaño de una convocatoria se requiere la matrícula vigente y la elegibilidad de cada estudiante.
+El intercambio internacional explicó 35 de los 46 cursos adicionales de 2024 a 2025 (76,1\por). Sin embargo, al comparar solo los primeros semestres se observan 265 cursos de todas las modalidades en 2024, 259 en 2025 y 257 en 2026. El aumento anual de 2025 se concentró en los demás periodos. Para planear la orientación conviene revisar por modalidad cuándo se abren las convocatorias y en qué periodo se inscriben los cursos.
 
-La comparación entre Industrial, Sistemas y Civil ofrece una pregunta concreta para las coordinaciones. ¿En qué momento conocen los estudiantes las alternativas de movilidad y cómo encajan los cursos del exterior en sus planes de estudio? Contrastar calendarios, posibilidades de homologación y requisitos de idioma permitiría investigar por qué programas de una misma facultad presentan tasas distintas. El avance previo observado justifica ofrecer información antes del quinto semestre y comprobar si llega a tiempo para preparar una postulación.
+Entre 2024 y 2025, la tasa de inicio de pregrado subió del 2,39\por{} al 2,67\por{}, pero en Arquitectura y Diseño bajó del 2,74\por{} al 2,17\por{}. Allí los inicios pasaron de 57 a 47 mientras crecía la población activa. Conviene revisar con la coordinación si cambiaron los cupos, los calendarios o las posibilidades de homologación.
+
+En los estratos 1 a 3, la proporción de inicios pasó del 5,7\por{} en 2024 al 10,7\por{} en 2025. Para evaluar si mejoró el acceso se necesita comparar los inicios con la población elegible de esos estratos. El 7,2\por{} de 2026 es provisional.
+
+En Ingeniería, 47.462 de los 48.991 estudiantes históricos carecen de registro de movilidad. Para dimensionar una convocatoria se requiere conocer la matrícula vigente y la elegibilidad. La comparación entre Industrial, Sistemas y Civil plantea una pregunta a las coordinaciones. ¿En qué momento conocen los estudiantes las alternativas de movilidad y cómo encajan los cursos del exterior en sus planes de estudio? Contrastar calendarios, posibilidades de homologación y requisitos de idioma permitiría investigar por qué programas de una misma facultad presentan tasas distintas. El avance previo observado justifica ofrecer información antes del quinto semestre y comprobar si llega a tiempo para preparar una postulación.
 
 La asociación con el estrato y las diferencias de inglés motivan preguntas sobre costos, financiación y preparación lingüística. Los datos no revelan cuál de estos factores interviene en una decisión. La evidencia internacional sobre selectividad social \cite{netz} respalda explorar la distribución de oportunidades, pero trasladar sus mecanismos al caso local requiere escuchar tanto a quienes postularon como a quienes descartaron hacerlo.
 
 \subsection{Límites de la evidencia y protección de datos}
-\clave{Cobertura de la señal.} Una experiencia sin asignatura reconocible queda fuera. Un curso retirado puede contar sin que la persona haya viajado. Además, el clasificador busca la cadena \texttt{NACIONAL} dentro del nombre al distinguir intercambios. Esta secuencia también aparece en \texttt{INTERNACIONAL}. En una prueba con el nombre «intercambio internacional», la función devolvió «intercambio nacional». Se desconoce cuántos registros contienen esa variante. Los resultados corresponden a la regla aplicada al corte estudiado.
+\clave{Cobertura de la señal.} Una experiencia sin asignatura reconocible queda fuera. Un curso retirado puede contar sin que la persona haya viajado. Además, el clasificador busca la cadena \textit{NACIONAL} dentro del nombre al distinguir intercambios. Esta secuencia también aparece en \textit{INTERNACIONAL}. En una prueba con el nombre «intercambio internacional», la función devolvió «intercambio nacional». Se desconoce cuántos registros contienen esa variante. Los resultados corresponden a la regla aplicada al corte estudiado.
 
 \clave{Orden temporal y datos faltantes.} El PGA estaba disponible para 5.820 de 5.821 participantes y para el 51,6\por{} del grupo sin registro. La cobertura del percentil fue del 99,9\por{} y el 42,7\por{}, respectivamente. Las comparaciones pueden reflejar diferencias de permanencia y disponibilidad de información. Además, el PGA, los créditos y el avance finales pueden incorporar periodos posteriores a la movilidad. Utilizarlos para seleccionar candidatos introduciría información que aún no se conocía al postular.
 
@@ -437,15 +426,15 @@ La asociación con el estrato y las diferencias de inglés motivan preguntas sob
 
 \newpage
 \section{Conclusiones}\label{conclusiones}
-La movilidad internacional registrada en Uniandes alcanzó al 4,15\por{} del pregrado histórico. Quienes participaron tenían, en promedio, una posición académica más alta dentro de su programa. Sin embargo, la diversidad de perfiles y las diferencias de representación entre estratos muestran que una descripción basada solo en el promedio académico deja fuera una parte importante del fenómeno.
+La movilidad internacional registrada en Uniandes alcanzó al 4,15\por{} del pregrado histórico. Quienes participaron tenían, en promedio, una posición académica más alta dentro de su programa. Sin embargo, las diferencias de representación entre estratos muestran que una descripción basada solo en el promedio académico deja fuera una parte importante del fenómeno.
 
 \clave{OE1. Identificación de la participación.} De las 8.067 personas identificadas en 9.526 registros de curso, 8.036 se vincularon a la base institucional. En pregrado se identificaron 5.821 participantes únicos. La regla por nombre y código ofrece un criterio auditable para reconstruir la participación observada. La inclusión de cursos retirados y la posible omisión de experiencias sin asignatura delimitan lo que mide el indicador.
 
-\clave{OE2. Distribución y evolución.} Ingeniería reunió más participantes y Administración presentó la mayor tasa histórica. En Ingeniería, Industrial aportó casi la mitad de los participantes. El intercambio predominó en el conjunto de cursos, aunque la doble titulación explicó la mitad del aumento entre 2019 y 2023. La tasa de inicio de pregrado superó en 2023 el nivel de 2019, con una evolución desigual entre facultades. El avance de alrededor de seis semestres antes del primer registro sitúa la necesidad de orientación en etapas anteriores de la carrera.
+\clave{OE2. Distribución y evolución.} Ingeniería reunió más participantes y Administración presentó la mayor tasa histórica. En Ingeniería, Industrial aportó casi la mitad de los participantes. El intercambio predominó en el conjunto de cursos, aunque la doble titulación explicó la mitad del aumento entre 2019 y 2023. La tasa de inicio de pregrado superó en 2023 el nivel de 2019, con una evolución desigual entre facultades. El avance medio previo a la primera experiencia de internacionalización fue de 6,32 semestres. Conviene ofrecer orientación antes de ese momento.
 
-\clave{OE3. Asociaciones y perfiles.} El estrato mostró una asociación mayor con la participación que el género. Entre estudiantes con información disponible, el avance, los créditos y la posición relativa en el programa distinguieron a los participantes. El análisis interno identificó un grupo de 2.054 participantes con un percentil medio de 42,4, junto a otro de 3.761 con una media de 81,5. La coexistencia de ambos perfiles desaconseja restringir la difusión a estudiantes de alto rendimiento. Las asociaciones observadas no establecen requisitos de acceso ni efectos de la movilidad.
+\clave{OE3. Asociaciones académicas y sociodemográficas.} El estrato mostró una asociación mayor con la participación que el género. Entre estudiantes con información disponible, el avance, los créditos y la posición relativa en el programa distinguieron a los participantes. El percentil medio de los participantes superó en 21,94 puntos al de los demás estudiantes de su programa. Las asociaciones observadas no establecen requisitos de acceso ni efectos de la movilidad.
 
-\clave{OE4. Herramienta de consulta.} El tablero permitió reproducir las comparaciones entre programas y distinguir tasas de inicio de cambios en la composición. Las 350 celdas anuales contrastadas fueron consistentes con los cálculos del Explorador. El caso de los estratos 1 a 3, con 44 inicios tanto en 2019 como en 2023, ilustra el valor de consultar simultáneamente recuentos y porcentajes antes de proponer una intervención.
+\clave{OE4. Herramienta de consulta.} El tablero permitió reproducir las comparaciones entre programas y distinguir tasas de inicio de cambios en la composición. Las 350 celdas contrastadas de 2012 a 2023 fueron consistentes con los cálculos del Explorador. El caso de los estratos 1 a 3, con 44 inicios tanto en 2019 como en 2023, ilustra el valor de consultar simultáneamente recuentos y porcentajes antes de proponer una intervención.
 
 \section{Trabajo futuro}\label{futuro}
 \clave{Validar la identificación con la Oficina.} La primera prioridad es contrastar una muestra de cursos incluidos y excluidos con el registro administrativo de experiencias, por periodo y modalidad. Se deben revisar las denominaciones nacionales e internacionales, las homologaciones y los retiros. El cruce permitiría calcular precisión y sensibilidad, estimar el subregistro y volver a generar los indicadores con una definición acordada.
@@ -457,45 +446,54 @@ La movilidad internacional registrada en Uniandes alcanzó al 4,15\por{} del pre
 
 \clave{Evaluar el uso del tablero.} Se propone pedir a analistas y coordinadores que reproduzcan las consultas de la tabla~\ref{consultas} y expliquen sus denominadores. Conviene registrar la proporción de tareas completadas, los errores de interpretación y el tiempo de consulta. La revisión de privacidad debe preceder a cualquier ampliación de acceso.
 
+\phantomsection
 \section*{Disponibilidad de materiales}
 \addcontentsline{toc}{section}{Disponibilidad de materiales}
-El \href{https://github.com/danteboe/PROY-GRADO/tree/revision-del-repo}{repositorio del proyecto} reúne los ocho cuadernos de análisis, el código de integración, las tablas agregadas, el tablero y las fuentes de este artículo. El archivo de consulta permite regenerar las figuras y comprobar los indicadores publicados. La reconstrucción desde los archivos institucionales y el cruce de avance previo requieren acceso autorizado a las fuentes originales, excluidas del repositorio.
+El \href{https://github.com/danteboe/PROY-GRADO/tree/revision-del-repo}{repositorio del proyecto} reúne los ocho cuadernos de análisis, el código de integración, las tablas agregadas, el tablero y las fuentes de este artículo. Para reproducir la validación desde la raíz del repositorio, ejecute \textit{node latex/verificar\_resultados.mjs}. El programa contrasta los indicadores del \href{https://danteboe.github.io/PROY-GRADO/}{tablero} con los datos de consulta versionados. La reconstrucción desde los archivos institucionales y el cruce de avance previo requieren acceso autorizado a las fuentes originales, excluidas del repositorio.
 
 \begingroup
 \small
 \setlength{\parskip}{2pt}
-\begin{thebibliography}{10}
+\phantomsection
+\addcontentsline{toc}{section}{Referencias}
+\begin{thebibliography}{12}
 \raggedright
-\setlength{\itemsep}{4pt}
+\setlength{\itemsep}{2pt}
 \bibitem{uniandes}
-Universidad de los Andes. \href{https://www.uniandes.edu.co/internacionalizacion/es/estudiantes-salientes}{\emph{Estudiantes salientes. Oportunidades de movilidad}}. Internacionalización. Consulta del 7 de diciembre de 2026.
+Universidad de los Andes. \href{https://www.uniandes.edu.co/internacionalizacion/es/estudiantes-salientes}{\emph{Estudiantes salientes}}. Internacionalización. Consulta del 8 de diciembre de 2026.
 
 \bibitem{netz}
-Netz, N. y Finger, C. (2016). New horizontal inequalities in German higher education? Social selectivity of studying abroad between 1991 and 2012. \emph{Sociology of Education}, 89(2), 79--98. \doi{10.1177/0038040715627196}.
+N. Netz y C. Finger, «New horizontal inequalities in German higher education? Social selectivity of studying abroad between 1991 and 2012», \emph{Sociology of Education}, vol. 89, n.º 2, pp. 79--98, 2016. \doi{10.1177/0038040715627196}.
+
+\bibitem{entrich}
+S. R. Entrich, N. Netz y R. Matsuoka, «The role of institutional contexts for social inequalities in study abroad intent and participation», \emph{Higher Education}, vol. 88, n.º 4, pp. 1275--1303, 2024. \doi{10.1007/s10734-023-01170-1}.
 
 \bibitem{dane}
-Departamento Administrativo Nacional de Estadística (DANE). \href{https://www.dane.gov.co/index.php/servicios-al-ciudadano/servicios-informacion/estratificacion-socioeconomica}{\emph{Estratificación socioeconómica para servicios públicos domiciliarios}}. Consulta del 7 de diciembre de 2026.
+Departamento Administrativo Nacional de Estadística (DANE). \href{https://www.dane.gov.co/index.php/servicios-al-ciudadano/servicios-informacion/estratificacion-socioeconomica}{\emph{Estratificación socioeconómica para servicios públicos domiciliarios}}. Consulta del 8 de diciembre de 2026.
 
 \bibitem{little}
-Little, R. J. A. y Rubin, D. B. (2019). \emph{Statistical Analysis with Missing Data} (3.ª ed.). Wiley.
+R. J. A. Little y D. B. Rubin, \emph{Statistical Analysis with Missing Data}, 3.ª ed. Wiley, 2019. \doi{10.1002/9781119482260}.
 
 \bibitem{crisp}
-Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C. y Wirth, R. (2000). \emph{CRISP-DM 1.0. Step-by-step Data Mining Guide}. SPSS.
+P. Chapman \emph{et al.}, \href{https://www2.scut.edu.cn/_upload/article/files/87/cf/1aea6f8a4a97979f03105136b630/4410a354-2191-4027-9f70-7a3bdc15784c.pdf}{\emph{CRISP-DM 1.0. Step-by-step data mining guide}}. SPSS, 2000.
+
+\bibitem{calidad}
+J. D. Torres Albarracín, \href{https://github.com/danteboe/PROY-GRADO/blob/67fc4e21e3ec4a93f0d53c9895862b36e61b2052/notebooks/02_calidad_datos.ipynb}{\emph{Perfilamiento y calidad de datos}}. Cuaderno 02, sección 1. Universidad de los Andes, 2026. Código de \href{https://github.com/danteboe/PROY-GRADO/blob/67fc4e21e3ec4a93f0d53c9895862b36e61b2052/src/utils.py#L44-L89}{corrección de caracteres} y \href{https://github.com/danteboe/PROY-GRADO/blob/67fc4e21e3ec4a93f0d53c9895862b36e61b2052/src/internationalization.py#L126-L133}{aplicación al historial de materias}.
+
+\bibitem{preparacion}
+J. D. Torres Albarracín, \href{https://github.com/danteboe/PROY-GRADO/blob/67fc4e21e3ec4a93f0d53c9895862b36e61b2052/notebooks/03_preparacion_dataset.ipynb}{\emph{Preparación de datos: señal de internacionalización y dataset analítico}}. Cuaderno 03. Universidad de los Andes, 2026. Código de \href{https://github.com/danteboe/PROY-GRADO/blob/67fc4e21e3ec4a93f0d53c9895862b36e61b2052/src/internationalization.py#L98-L149}{extracción de cursos}, \href{https://github.com/danteboe/PROY-GRADO/blob/67fc4e21e3ec4a93f0d53c9895862b36e61b2052/src/internationalization.py#L150-L174}{agrupación por estudiante} e \href{https://github.com/danteboe/PROY-GRADO/blob/67fc4e21e3ec4a93f0d53c9895862b36e61b2052/src/build_dataset.py#L146-L202}{integración de fuentes}.
 
 \bibitem{cohen}
-Cohen, J. (1988). \emph{Statistical Power Analysis for the Behavioral Sciences} (2.ª ed.). Lawrence Erlbaum Associates.
+J. Cohen, \emph{Statistical Power Analysis for the Behavioral Sciences}, 2.ª ed. Lawrence Erlbaum Associates, 1988. Edición digital de Routledge, 2013. \doi{10.4324/9780203771587}.
 
 \bibitem{bh}
-Benjamini, Y. y Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \emph{Journal of the Royal Statistical Society, Series B}, 57(1), 289--300. \doi{10.1111/j.2517-6161.1995.tb02031.x}.
-
-\bibitem{sil}
-Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. \emph{Journal of Computational and Applied Mathematics}, 20, 53--65. \mbox{\doi{10.1016/0377-0427(87)90125-7}}.
+Y. Benjamini y Y. Hochberg, «Controlling the false discovery rate: A practical and powerful approach to multiple testing», \emph{Journal of the Royal Statistical Society, Series B (Methodological)}, vol. 57, n.º 1, pp. 289--300, 1995. \doi{10.1111/j.2517-6161.1995.tb02031.x}.
 
 \bibitem{shneiderman}
-Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. \emph{Proceedings of the IEEE Symposium on Visual Languages}, 336--343. \doi{10.1109/VL.1996.545307}.
+B. Shneiderman, «The eyes have it: A task by data type taxonomy for information visualizations», en \emph{Proc. IEEE Symposium on Visual Languages}, 1996, pp. 336--343. \doi{10.1109/VL.1996.545307}.
 
 \bibitem{presentacion}
-Torres Albarracín, J. D. (2026). \emph{¿Quién participa en la movilidad internacional? Exploración de datos de internacionalización de la Universidad de los Andes}. Presentación del proyecto de grado, noviembre, diapositivas 18--19. Universidad de los Andes.
+J. D. Torres Albarracín, \emph{¿Quién participa en la movilidad internacional? Exploración de datos de internacionalización de la Universidad de los Andes}. \href{https://raw.githubusercontent.com/danteboe/PROY-GRADO/67fc4e21e3ec4a93f0d53c9895862b36e61b2052/presentation/Internacionalizacion_FINAL.pptx.pdf}{Presentación en PDF}, \href{https://github.com/danteboe/PROY-GRADO/tree/main/slides}{diapositivas 18--19}. Universidad de los Andes, 2026.
 \end{thebibliography}
 \endgroup
 \end{document}
