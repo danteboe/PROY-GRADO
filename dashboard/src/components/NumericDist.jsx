@@ -28,7 +28,7 @@ function Tip({ active, payload, label }) {
   )
 }
 
-export default function NumericDist({ title, subtitle, data, barColor = '#2563eb', baseline }) {
+export default function NumericDist({ title, subtitle, data, countsOnly = false, barColor = '#2563eb', baseline }) {
   // Si no se recibe baseline por prop, se calcula como la tasa promedio de la
   // selección: 100 * sum(part) / sum(n) sobre los valores mostrados.
   let base = baseline
@@ -47,24 +47,24 @@ export default function NumericDist({ title, subtitle, data, barColor = '#2563eb
           <XAxis dataKey="label" tick={{ fontSize: 10 }} interval={0} angle={-25}
                  textAnchor="end" height={48} />
           <YAxis yAxisId="l" tick={{ fontSize: 10 }} tickFormatter={fmtInt} />
-          <YAxis yAxisId="r" orientation="right" tick={{ fontSize: 10 }}
+          <YAxis hide={countsOnly} yAxisId="r" orientation="right" tick={{ fontSize: 10 }}
                  tickFormatter={(v) => `${v}%`} />
-          <Tooltip content={<Tip />} />
+          <Tooltip content={countsOnly ? undefined : <Tip />} />
           <Legend wrapperStyle={{ fontSize: 11 }}
                   formatter={(name) => name === 'Tasa %' && base != null
                     ? `Tasa % · base ${fmtPct(base, 1)}`
                     : name} />
-          {base != null && (
+          {!countsOnly && base != null && (
             <ReferenceLine yAxisId="r" y={base} stroke={BASELINE_COLOR}
               strokeDasharray="5 4" ifOverflow="extendDomain" />
           )}
-          <Bar yAxisId="l" dataKey="n" name="Estudiantes" fill={barColor}
+          <Bar yAxisId="l" dataKey="n" name={countsOnly ? "Participantes" : "Estudiantes"} fill={barColor}
                radius={[3, 3, 0, 0]} isAnimationActive={false}>
             <LabelList dataKey="n" position="top" formatter={fmtInt}
                        style={{ fontSize: 9, fill: '#334155' }} />
           </Bar>
-          <Line yAxisId="r" dataKey="tasa" name="Tasa %" stroke={TASA_COLOR}
-                strokeWidth={2.2} dot={{ r: 2 }} isAnimationActive={false} />
+          {!countsOnly && <Line yAxisId="r" dataKey="tasa" name="Tasa %" stroke={TASA_COLOR}
+                strokeWidth={2.2} dot={{ r: 2 }} isAnimationActive={false} />}
         </ComposedChart>
       </ResponsiveContainer>
     </ChartCard>

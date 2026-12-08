@@ -1,3 +1,4 @@
+import { firstAge } from './data.js'
 import ChartCard from './components/ChartCard.jsx'
 import { useEffect, useMemo, useState, useCallback } from 'react'
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts'
@@ -262,7 +263,7 @@ function Dashboard({ cube, rows, filters, aniosSeleccionados, porActividad, togg
   const distPga = useMemo(() => aggregateByNumeric(filtered, 'pga', cube.numMeta, cube.naSentinel), [filtered, cube])
   const distAvance = useMemo(() => aggregateByNumeric(filtered, 'avance', cube.numMeta, cube.naSentinel), [filtered, cube])
   const distIcfes = useMemo(() => aggregateByNumeric(filtered, 'icfes', cube.numMeta, cube.naSentinel), [filtered, cube])
-  const distEdad = useMemo(() => aggregateByNumeric(filtered, 'edad', cube.numMeta, cube.naSentinel), [filtered, cube])
+  const distEdad = useMemo(() => firstAge(filtered, cube), [filtered, cube])
 
   // Serie temporal: estudiantes cuyo primer evento ocurrió en cada año.
   const serieTemporal = useMemo(() => {
@@ -556,8 +557,8 @@ function Dashboard({ cube, rows, filters, aniosSeleccionados, porActividad, togg
         <NumericDist title="Puntaje ICFES"
                      subtitle="Relación entre puntaje de ingreso y participación."
                      data={distIcfes} barColor="#9333ea" />
-        <NumericDist title="Edad"
-                     subtitle="Distribución etaria y participación."
+        <NumericDist countsOnly title="Edad estimada en la primera movilidad"
+                     subtitle="Solo participantes. A la edad de ficha de 2026, redondeada a 5 años, se restan los años desde el primer registro. Sin estimar incluye extremos truncados, faltantes y estimaciones menores de 15."
                      data={distEdad} barColor="#d97706" />
       </div>
 

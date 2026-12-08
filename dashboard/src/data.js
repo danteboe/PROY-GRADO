@@ -327,3 +327,18 @@ export function fmtInt(x) {
 export function fmtPct(x, d = 2) {
   return `${x.toFixed(d)}%`
 }
+
+export function firstAge(rows, cube) {
+  const cutoff = Number(cube.meta.generado.slice(0, 4))
+  const bins = ['15–19','20–24','25–29','30–34','35–39','40 o más','Sin estimar']
+    .map(label => ({ label, n: 0 }))
+  for (const r of rows) {
+    if (!r.part) continue
+    const year = Number(cube.codebooks.anio_mov[r.anio_mov])
+    const age = r.edad - (cutoff - year)
+    // Los extremos del cubo agrupan edades truncadas.
+    const valid = year > 0 && year <= cutoff && r.edad > 15 && r.edad < 45 && age >= 15
+    bins[valid ? Math.min(5, Math.floor((age - 15) / 5)) : 6].n += r.part
+  }
+  return bins
+}
